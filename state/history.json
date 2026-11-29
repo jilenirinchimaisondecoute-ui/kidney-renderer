@@ -472,5 +472,32 @@
   "category": "explain_aki",
   "status": "pending",
   "source": "https://www.nhs.uk/conditions/acute-kidney-injury/"
+ },
+ {
+  "id": "20261129-1",
+  "date": "2026-11-29",
+  "title": "كيف يحمي التحكم بالسكر كليتيك وقلبك معاً؟",
+  "topic": "ضبط مستوى السكر لحماية الكلى والقلب",
+  "category": "good_habit",
+  "status": "pending",
+  "source": "https://www.niddk.nih.gov/health-information/kidney-disease/heart-disease"
+ },
+ {
+  "id": "20261129-2",
+  "date": "2026-11-29",
+  "title": "كيف توازن البوتاسيوم في وجباتك لحماية كليتيك؟",
+  "topic": "موازنة البوتاسيوم في وجبات الكلى",
+  "category": "meal_idea",
+  "status": "pending",
+  "source": "https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/eating-right"
+ },
+ {
+  "id": "20261129-3",
+  "date": "2026-11-29",
+  "title": "خطر إطالة استخدام المسكنات مع ضعف الكلى",
+  "topic": "إطالة فترة استخدام مسكنات الألم",
+  "category": "bad_habit",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/pain-medicines-and-kidney-disease"
  }
 ]
