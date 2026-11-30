@@ -499,5 +499,32 @@
   "category": "bad_habit",
   "status": "pending",
   "source": "https://www.kidney.org/kidney-topics/pain-medicines-and-kidney-disease"
+ },
+ {
+  "id": "20261130-1",
+  "date": "2026-11-30",
+  "title": "كيف يفحص الطبيب التوقف المفاجئ لوظائف الكلى؟",
+  "topic": "الفحوصات المختبرية لتشخيص القصور الكلوي الحاد",
+  "category": "explain_aki",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/acute-kidney-injury-aki"
+ },
+ {
+  "id": "20261130-2",
+  "date": "2026-11-30",
+  "title": "رابط خطير بين صحة الكلى وأمراض القلب",
+  "topic": "العلاقة بين مرض الكلى المزمن وأمراض القلب",
+  "category": "explain_ckd",
+  "status": "pending",
+  "source": "https://www.who.int/news-room/fact-sheets/detail/kidney-disease"
+ },
+ {
+  "id": "20261130-3",
+  "date": "2026-11-30",
+  "title": "كيف يؤثر تدخين السجائر على صحة كليتيك؟",
+  "topic": "تأثير تدخين السجائر على صحة ووظائف الكلى",
+  "category": "patient_advice",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/five-surprising-ways-you-could-be-damaging-your-kidneys"
  }
 ]
