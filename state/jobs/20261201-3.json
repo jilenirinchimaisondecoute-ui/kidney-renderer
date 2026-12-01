@@ -1,0 +1,60 @@
+{
+ "id": "20261201-3",
+ "date": "2026-12-01",
+ "idx": 3,
+ "version": 1,
+ "category": "good_habit",
+ "topic": "الحفاظ على وزن صحي للكلى",
+ "title": "كيف يحمي الحفاظ على وزن صحي كليتيك؟",
+ "caption": "يساعد الحفاظ على وزن صحي في تقليل الإجهاد على الكليتين وتبطئ تطور المرض. احرص على اتباع نمط حياة متوازن بالتشاور مع طبيبك.",
+ "hashtags": "#صحة_الكلى #وزن_صحي #وقاية_الكلى #نمط_حياة_صحي #الكلى_والمزمن",
+ "publish_time": "18:00",
+ "sources": [
+  "NIDDK (المعاهد الوطنية الأمريكية للصحة)"
+ ],
+ "source_url": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/what-is-chronic-kidney-disease",
+ "scenes": [
+  {
+   "text": "الحفاظ على وزن صحي يحمي الكلى",
+   "narration": "هل تعلم أن الحفاظ على وزن صحي يحمي كليتيك ويحافظ على سلامتهما؟",
+   "concept": "healthy_meal"
+  },
+  {
+   "text": "ضبط الضغط والسكر بوزن متوازن",
+   "narration": "يساعد الوزن المتوازن في ضبط مستويات الضغط والسكر بشكل أفضل في الجسم.",
+   "concept": "blood_pressure"
+  },
+  {
+   "text": "تقليل الضغط على مرشحات الكلية",
+   "narration": "هذا الانضباط يقلل الضغط الواقع على مرشحات الكلى ويمنع تراكم السوائل.",
+   "concept": "kidney_health"
+  },
+  {
+   "text": "إبطاء تطور مرض الكلى المزمن",
+   "narration": "كما يساهم نمط الحياة الصحي في إبطاء تطور مرض الكلى المزمن.",
+   "concept": "walking"
+  },
+  {
+   "text": "متابعة كفاءة عمل الكلى بانتظام",
+   "narration": "التزم بالإرشادات الصحية واحرص على متابعة كفاءة عمل كليتيك بانتظام.",
+   "concept": "doctor_patient"
+  },
+  {
+   "text": "استشر طبيبك للوصول لوزن صحي",
+   "narration": "حدد مع طبيبك المعالج أو أخصائي التغذية الخطوات المناسبة للوصول لوزن صحي.",
+   "concept": "appointment"
+  },
+  {
+   "text": "معلومات عامة وليست بديلاً عن استشارة الطبيب",
+   "narration": "هذه معلومات عامة وليست بديلاً عن استشارة الطبيب.",
+   "concept": "doctor_patient"
+  }
+ ],
+ "status": "pending",
+ "feedback": [],
+ "file_id": "BAACAgQAAxkDAAOoaw5ShHI1YpEeGox6MuypY-pzJUEAAswoAAIQGHBQAaVsCoXg8U49BA",
+ "msg_ids": [
+  168
+ ],
+ "duration": 46.8
+}

@@ -526,5 +526,32 @@
   "category": "patient_advice",
   "status": "pending",
   "source": "https://www.kidney.org/kidney-topics/five-surprising-ways-you-could-be-damaging-your-kidneys"
+ },
+ {
+  "id": "20261201-1",
+  "date": "2026-12-01",
+  "title": "هل تعالج السكري وتحمي كليتيك معاً؟",
+  "topic": "الجمع بين حمية السكري والكلى",
+  "category": "meal_idea",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/nutrition-and-kidney-disease-stages-1-5-not-dialysis"
+ },
+ {
+  "id": "20261201-2",
+  "date": "2026-12-01",
+  "title": "احذر إهمال صحة قلبك وكبدك وحماية كليتيك",
+  "topic": "إهمال متابعة أمراض القلب والكبد",
+  "category": "bad_habit",
+  "status": "pending",
+  "source": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/causes"
+ },
+ {
+  "id": "20261201-3",
+  "date": "2026-12-01",
+  "title": "كيف يحمي الحفاظ على وزن صحي كليتيك؟",
+  "topic": "الحفاظ على وزن صحي للكلى",
+  "category": "good_habit",
+  "status": "pending",
+  "source": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/what-is-chronic-kidney-disease"
  }
 ]
