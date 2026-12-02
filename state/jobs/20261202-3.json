@@ -1,0 +1,60 @@
+{
+ "id": "20261202-3",
+ "date": "2026-12-02",
+ "idx": 3,
+ "version": 1,
+ "category": "patient_advice",
+ "topic": "أساليب الطهي الصحي لمرضى الكلى",
+ "title": "أفضل طرق الطهي الصحية لحماية صحة الكلى",
+ "caption": "طريقة طهي الطعام تؤثر بشكل مباشر على صحة قلبك وكليتيك. اعتماد الشوي والشي وتقليل الدهون الضارة يساعدك في الحفاظ على صحتك.",
+ "hashtags": "#تغذية_مرضى_الكلى #طهي_صحي #صحة_الكلى #نصائح_غذائية #نظام_صحي",
+ "publish_time": "18:00",
+ "sources": [
+  "NIDDK (المعاهد الوطنية الأمريكية للصحة)"
+ ],
+ "source_url": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/healthy-eating-adults-chronic-kidney-disease",
+ "scenes": [
+  {
+   "text": "طرق طهي صحية لمرضى الكلى",
+   "narration": "كيف تطهو طعامك بطريقة صحية تحمي بها قلبك وكليتيك؟",
+   "concept": "cooking_home"
+  },
+  {
+   "text": "الشي والشوي بديل للقلي",
+   "narration": "استبدل القلي العميق بطرق طهي كالشي أو الخبز أو الشوي في الفرن.",
+   "concept": "healthy_meal"
+  },
+  {
+   "text": "استخدام زيت الزيتون بدل الزبدة",
+   "narration": "استخدم رشاش الطهي أو كمية قليلة من زيت الزيتون بدلاً من الزبدة.",
+   "concept": ""
+  },
+  {
+   "text": "إزالة الدهون وجلد الدواجن",
+   "narration": "احرص أيضاً على إزالة الدهون من اللحوم ونزع جلد الدواجن قبل الطهي.",
+   "concept": ""
+  },
+  {
+   "text": "تقليل الدهون المشبعة لحماية الأوعية",
+   "narration": "تساعدك هذه الطرق على تقليل الدهون المشبعة الضارة وإبقاء أوعيتك الدموية سليمة.",
+   "concept": "kidney_health"
+  },
+  {
+   "text": "استشر طبيبك لتحديد حميتك",
+   "narration": "تذكر أن نوع وطبيعة النظام الغذائي يحددهما الطبيب أو أخصائي التغذية دائماً.",
+   "concept": "doctor_patient"
+  },
+  {
+   "text": "معلومات عامة وليست بديلاً عن استشارة الطبيب",
+   "narration": "هذه معلومات عامة وليست بديلاً عن استشارة الطبيب.",
+   "concept": "doctor_patient"
+  }
+ ],
+ "status": "pending",
+ "feedback": [],
+ "file_id": "BAACAgQAAxkDAAOraw-mJM8r3JSMH1s2uWZzBRT33EAAAvEiAAKtbIBQrQvbqPsEW8o9BA",
+ "msg_ids": [
+  171
+ ],
+ "duration": 47.0
+}

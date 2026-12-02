@@ -553,5 +553,32 @@
   "category": "good_habit",
   "status": "pending",
   "source": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/what-is-chronic-kidney-disease"
+ },
+ {
+  "id": "20261202-1",
+  "date": "2026-12-02",
+  "title": "هل الغسيل الكلوي مؤقت دائماً في القصور الحاد؟",
+  "topic": "علاج القصور الكلوي الحاد بالغسيل المؤقت",
+  "category": "explain_aki",
+  "status": "pending",
+  "source": "https://www.nhs.uk/conditions/acute-kidney-injury/"
+ },
+ {
+  "id": "20261202-2",
+  "date": "2026-12-02",
+  "title": "كيف يسبب التدخين الضرر لكليتيك وأوعيتك الدموية؟",
+  "topic": "تأثير التدخين على تدهور الكلى المزمن",
+  "category": "explain_ckd",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/can-my-gfr-get-better"
+ },
+ {
+  "id": "20261202-3",
+  "date": "2026-12-02",
+  "title": "أفضل طرق الطهي الصحية لحماية صحة الكلى",
+  "topic": "أساليب الطهي الصحي لمرضى الكلى",
+  "category": "patient_advice",
+  "status": "pending",
+  "source": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/healthy-eating-adults-chronic-kidney-disease"
  }
 ]
