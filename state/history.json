@@ -580,5 +580,23 @@
   "category": "patient_advice",
   "status": "pending",
   "source": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/healthy-eating-adults-chronic-kidney-disease"
+ },
+ {
+  "id": "20261203-1",
+  "date": "2026-12-03",
+  "title": "كيف تختار البروتينات المفيدة لصحة كليتيك؟",
+  "topic": "اختيار البروتينات المناسبة لصحة الكلى",
+  "category": "meal_idea",
+  "status": "pending",
+  "source": "https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/eating-right"
+ },
+ {
+  "id": "20261203-2",
+  "date": "2026-12-03",
+  "title": "خطوات نمط الحياة اليومية لحماية صحة الكلى",
+  "topic": "إجراءات نمط الحياة لحماية الكلى",
+  "category": "good_habit",
+  "status": "pending",
+  "source": "https://www.nhs.uk/conditions/kidney-disease/treatment/"
  }
 ]
