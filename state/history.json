@@ -598,5 +598,32 @@
   "category": "good_habit",
   "status": "pending",
   "source": "https://www.nhs.uk/conditions/kidney-disease/treatment/"
+ },
+ {
+  "id": "20261204-1",
+  "date": "2026-12-04",
+  "title": "هل تعلم كيف يؤدي الجفاف الشديد لتوقف كليتيك؟",
+  "topic": "الجفاف الشديد وتأثيره الحاد على الكلى",
+  "category": "explain_aki",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/acute-kidney-injury-aki"
+ },
+ {
+  "id": "20261204-2",
+  "date": "2026-12-04",
+  "title": "ماذا يعني ظهور بروتين الألبومين في فحص البول؟",
+  "topic": "دلالة وجود بروتين الألبومين في البول",
+  "category": "explain_ckd",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/chronic-kidney-disease-ckd"
+ },
+ {
+  "id": "20261204-3",
+  "date": "2026-12-04",
+  "title": "علامات في ساقيك وصدرك لا تتجاهلها مع مرض الكلى",
+  "topic": "علامات مبكرة لتراكم اللويحات بالأوعية الدموية",
+  "category": "patient_advice",
+  "status": "pending",
+  "source": "https://www.niddk.nih.gov/health-information/kidney-disease/heart-disease"
  }
 ]
