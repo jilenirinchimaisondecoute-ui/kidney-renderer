@@ -230,7 +230,7 @@ async def main(job_file):
     job = json.load(open(job_file, encoding="utf-8"))
     OUT.mkdir(exist_ok=True)
     if has_narration(job) and not job.get("no_outro"):
-        job["scenes"] = list(job["scenes"]) + [OUTRO]
+        job["scenes"] = list(job["scenes"]) + [job.get("outro") or OUTRO]
     mp3 = OUT / ("voice.wav" if has_narration(job) else "voice.mp3")
     total, rate, durs = await make_voice(job, mp3)
     build_video(job, mp3, total, durs)
