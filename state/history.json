@@ -652,5 +652,32 @@
   "category": "meal_idea",
   "status": "pending",
   "source": "https://www.kidney.org/kidney-topics/nutrition-and-kidney-disease-stages-1-5-not-dialysis"
+ },
+ {
+  "id": "20261206-1",
+  "date": "2026-12-06",
+  "title": "هل يتحول الفشل الكلوي الحاد لمرض مزمن؟",
+  "topic": "تطور القصور الحاد إلى مزمن",
+  "category": "explain_aki",
+  "status": "pending",
+  "source": "https://www.nhs.uk/conditions/acute-kidney-injury/"
+ },
+ {
+  "id": "20261206-2",
+  "date": "2026-12-06",
+  "title": "علامات تظهر في المراحل المتقدمة لمرض الكلى",
+  "topic": "أعراض مرض الكلى المزمن المتقدمة",
+  "category": "explain_ckd",
+  "status": "pending",
+  "source": "https://www.who.int/news-room/fact-sheets/detail/kidney-disease"
+ },
+ {
+  "id": "20261206-3",
+  "date": "2026-12-06",
+  "title": "هل يسبب القصور الكلوي ضيق التنفس؟",
+  "topic": "ضيق التنفس وعلامات القصور الحاد",
+  "category": "explain_aki",
+  "status": "pending",
+  "source": "https://www.nhs.uk/conditions/acute-kidney-injury/"
  }
 ]
