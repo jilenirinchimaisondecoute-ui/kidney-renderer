@@ -625,5 +625,32 @@
   "category": "patient_advice",
   "status": "pending",
   "source": "https://www.niddk.nih.gov/health-information/kidney-disease/heart-disease"
+ },
+ {
+  "id": "20261205-1",
+  "date": "2026-12-05",
+  "title": "كيف تختار أطعمة الكالسيوم بحذر مع مرض الكلى؟",
+  "topic": "اختيار مصادر الكالسيوم لمرضى الكلى",
+  "category": "meal_idea",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/nutrition-and-kidney-disease-stages-1-5-not-dialysis"
+ },
+ {
+  "id": "20261205-2",
+  "date": "2026-12-05",
+  "title": "أهمية التحدث مع طبيبك قبل إجراء أشعة الصبغة",
+  "topic": "استشارة الطبيب قبل أشعة الصبغة",
+  "category": "good_habit",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/five-surprising-ways-you-could-be-damaging-your-kidneys"
+ },
+ {
+  "id": "20261205-3",
+  "date": "2026-12-05",
+  "title": "كيف تحتسب السوائل المخفية في وجباتك؟",
+  "topic": "السوائل المخفية في وجبات الكلى",
+  "category": "meal_idea",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/nutrition-and-kidney-disease-stages-1-5-not-dialysis"
  }
 ]
