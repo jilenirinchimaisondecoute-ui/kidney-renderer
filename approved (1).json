@@ -1,0 +1,262 @@
+{
+ "kidney_anatomy": [
+  1,
+  2,
+  3
+ ],
+ "kidney_health": [
+  1,
+  2,
+  4
+ ],
+ "dialysis_machine": [],
+ "water_glass": [
+  2,
+  4,
+  5
+ ],
+ "water_bottle": [
+  1,
+  3,
+  4
+ ],
+ "dehydration": [
+  1,
+  3,
+  4
+ ],
+ "doctor_patient": [
+  3,
+  4,
+  5
+ ],
+ "doctor_elderly": [
+  1,
+  2
+ ],
+ "stethoscope": [
+  3,
+  4,
+  5
+ ],
+ "nurse": [
+  2,
+  4
+ ],
+ "hospital": [
+  1,
+  3
+ ],
+ "blood_test": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "blood_pressure": [
+  2,
+  3,
+  4
+ ],
+ "glucose_meter": [
+  1
+ ],
+ "pills": [
+  1,
+  2,
+  4
+ ],
+ "pill_organizer": [
+  1,
+  2,
+  5
+ ],
+ "painkillers": [
+  2,
+  3,
+  5
+ ],
+ "salt": [
+  1,
+  3,
+  4
+ ],
+ "sugar": [
+  3,
+  4,
+  5
+ ],
+ "vegetables": [
+  1,
+  2,
+  3,
+  5
+ ],
+ "fruits": [
+  1,
+  3,
+  4,
+  5
+ ],
+ "healthy_meal": [
+  1,
+  2,
+  3
+ ],
+ "cooking_home": [
+  1,
+  2,
+  4
+ ],
+ "fish": [
+  3,
+  4,
+  5
+ ],
+ "eggs": [
+  2,
+  3,
+  5
+ ],
+ "fast_food": [
+  1,
+  2,
+  4
+ ],
+ "soda": [
+  2,
+  3
+ ],
+ "processed_snacks": [
+  1,
+  3
+ ],
+ "smoking": [
+  1,
+  4,
+  5
+ ],
+ "walking": [
+  1,
+  4,
+  5
+ ],
+ "sleep": [],
+ "food_label": [],
+ "appointment": [
+  1,
+  2,
+  5
+ ],
+ "family_support": [
+  2,
+  3
+ ],
+ "herbal_tea": [
+  2,
+  3,
+  4
+ ],
+ "ai_robot": [
+  2,
+  4,
+  5
+ ],
+ "ai_brain": [
+  4
+ ],
+ "smartphone": [
+  2,
+  3,
+  5
+ ],
+ "laptop_work": [
+  1,
+  3,
+  5
+ ],
+ "futuristic_city": [
+  2,
+  3,
+  4
+ ],
+ "space_planet": [
+  1,
+  3,
+  5
+ ],
+ "underwater_city": [
+  2,
+  4,
+  5
+ ],
+ "flying_car": [
+  2
+ ],
+ "fantasy_landscape": [
+  1,
+  4,
+  5
+ ],
+ "teacher_class": [
+  1,
+  4
+ ],
+ "students_study": [
+  2,
+  4,
+  5
+ ],
+ "books_reading": [
+  1,
+  2,
+  3
+ ],
+ "engineer_work": [
+  2,
+  3,
+  4
+ ],
+ "farmer_drone": [
+  2
+ ],
+ "office_team": [
+  1,
+  2,
+  3
+ ],
+ "lightbulb_idea": [
+  3
+ ],
+ "thinking_person": [
+  2,
+  4,
+  5
+ ],
+ "question_mark": [
+  1,
+  2,
+  5
+ ],
+ "trophy": [
+  2,
+  4,
+  5
+ ],
+ "coffee_break": [
+  3,
+  4,
+  5
+ ],
+ "clock_time": [
+  1,
+  2,
+  3
+ ],
+ "social_media": [
+  1,
+  2,
+  3
+ ]
+}
