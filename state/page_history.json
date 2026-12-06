@@ -70,5 +70,29 @@
   "topic": "تنظيم جدول المذاكرة بالذكاء الاصطناعي",
   "category": "daily_tricks",
   "status": "pending"
+ },
+ {
+  "id": "20261206-P1",
+  "date": "2026-12-06",
+  "title": "لغز سريع: هل يمكنك معرفة الإجابة؟",
+  "topic": "تحدي حل لغز الصدى الغامض",
+  "category": "weekly_challenge",
+  "status": "pending"
+ },
+ {
+  "id": "20261206-P2",
+  "date": "2026-12-06",
+  "title": "ورطة مضحكة: عندما تدخل الاجتماع الخاطئ!",
+  "topic": "ورطة دخول الاجتماع الخاطئ بالعمل",
+  "category": "behind_scenes",
+  "status": "pending"
+ },
+ {
+  "id": "20261206-P3",
+  "date": "2026-12-06",
+  "title": "حيلة لكتابة رد مهني حازم ولبق",
+  "topic": "صياغة الردود المهنية بالذكاء الاصطناعي",
+  "category": "daily_tricks",
+  "status": "pending"
  }
 ]
