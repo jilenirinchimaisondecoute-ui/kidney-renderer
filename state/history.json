@@ -679,5 +679,14 @@
   "category": "explain_aki",
   "status": "pending",
   "source": "https://www.nhs.uk/conditions/acute-kidney-injury/"
+ },
+ {
+  "id": "20261206-1",
+  "date": "2026-12-06",
+  "title": "كيف يتطور القصور الكلوي الحاد خلال ساعات؟",
+  "topic": "سرعة تطور القصور الكلوي الحاد",
+  "category": "explain_aki",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/acute-kidney-injury-aki"
  }
 ]
