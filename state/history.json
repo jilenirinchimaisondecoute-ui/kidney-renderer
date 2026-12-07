@@ -688,5 +688,14 @@
   "category": "explain_aki",
   "status": "pending",
   "source": "https://www.kidney.org/kidney-topics/acute-kidney-injury-aki"
+ },
+ {
+  "id": "20261207-1",
+  "date": "2026-12-07",
+  "title": "كيف يؤثر التلف المفاجئ للكلى على مرضى القصور المزمن؟",
+  "topic": "التلف الكلوي المفاجئ كمضاعفة لمرض الكلى المزمن",
+  "category": "explain_ckd",
+  "status": "pending",
+  "source": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/what-is-chronic-kidney-disease"
  }
 ]
