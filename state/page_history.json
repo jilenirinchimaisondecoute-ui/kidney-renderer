@@ -142,5 +142,29 @@
   "topic": "حقيقة الصمت التام في الفضاء",
   "category": "shocking_facts",
   "status": "pending"
+ },
+ {
+  "id": "20261207-P1",
+  "date": "2026-12-07",
+  "title": "ماذا لو اختفت أضواء الشمس عن كوكبنا؟",
+  "topic": "اختفاء ضوء الشمس عن الأرض",
+  "category": "what_if",
+  "status": "pending"
+ },
+ {
+  "id": "20261207-P2",
+  "date": "2026-12-07",
+  "title": "تخيل كيف ستكون مهنة المستقبل العجيبة؟",
+  "topic": "تخيل العمل في مهن المستقبل الرقمية",
+  "category": "imagine_impossible",
+  "status": "pending"
+ },
+ {
+  "id": "20261207-P3",
+  "date": "2026-12-07",
+  "title": "هل تعلم كم عقلا يمتلك الأخطبوط؟",
+  "topic": "حقيقة مذهلة عن ذكاء الأخطبوط",
+  "category": "shocking_facts",
+  "status": "pending"
  }
 ]
