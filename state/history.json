@@ -697,5 +697,14 @@
   "category": "explain_ckd",
   "status": "pending",
   "source": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/what-is-chronic-kidney-disease"
+ },
+ {
+  "id": "20261208-1",
+  "date": "2026-12-08",
+  "title": "هل الدهانات الموضعية خيار مناسب لألم المفاصل؟",
+  "topic": "استخدام المسكنات الموضعية لتخفيف الألم",
+  "category": "patient_advice",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/pain-medicines-and-kidney-disease"
  }
 ]
