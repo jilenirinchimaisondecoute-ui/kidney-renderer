@@ -166,5 +166,29 @@
   "topic": "حقيقة مذهلة عن ذكاء الأخطبوط",
   "category": "shocking_facts",
   "status": "pending"
+ },
+ {
+  "id": "20261208-P1",
+  "date": "2026-12-08",
+  "title": "ماذا لو عادت الديناصورات للعيش معنا؟",
+  "topic": "سيناريو افتراضي لعودة الديناصورات للحياة",
+  "category": "what_if",
+  "status": "pending"
+ },
+ {
+  "id": "20261208-P2",
+  "date": "2026-12-08",
+  "title": "تخيل لو استطعت السفر إلى الماضي!",
+  "topic": "السفر عبر الزمن إلى الماضي السحيق",
+  "category": "imagine_impossible",
+  "status": "pending"
+ },
+ {
+  "id": "20261208-P3",
+  "date": "2026-12-08",
+  "title": "حقيقة صادمة عن كوكب الزهرة العجيب!",
+  "topic": "ظاهرة طول اليوم على كوكب الزهرة",
+  "category": "shocking_facts",
+  "status": "pending"
  }
 ]
