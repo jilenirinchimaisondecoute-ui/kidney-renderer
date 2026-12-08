@@ -15,6 +15,8 @@ TG_CHAT = os.environ.get("TG_CHAT", "")
 
 MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
 TIMES = ["08:00", "12:00", "18:00"]  # توقيت ليبيا
+PAGE_TARGET_SEC = 32.5          # مدة فيديو الصفحة المستهدفة (تشمل الخاتمة)
+PAGE_DUR_RANGE = (30.0, 35.0)   # المدى المطلوب لفيديوهات الصفحة
 KIDNEY_PER_DAY = 1  # فيديو واحد يومياً للكلى (فيديوهات الصفحة في page.py)
 CATEGORIES = [
     ("explain_aki", "شرح الفشل الكلوي الحاد: أسبابه وعلاماته ومتى يُراجَع الطبيب"),
@@ -416,7 +418,8 @@ def render_job(job):
     save_json(job_file, {
         "title": job["title"], "voice": "ar-AE-HamdanNeural", "script": " ".join(s["narration"] for s in job["scenes"]),
         "scenes": job["scenes"], "meta": {"idx": job["idx"]}, "variant": job.get("version", 1) - 1,
-        "outro": job.get("outro")})
+        "outro": job.get("outro"),
+        **({"target_sec": PAGE_TARGET_SEC, "dur_range": list(PAGE_DUR_RANGE)} if job.get("kind") == "page" else {})})
     for f in ("video.mp4", "result.json"):
         (OUT / f).unlink(missing_ok=True)
     subprocess.run([sys.executable, "render.py", str(job_file)], check=True)
@@ -428,7 +431,8 @@ def render_job(job):
 
 def caption_for(job, dur):
     v = job.get("version", 1)
-    warn = "" if 40 <= dur <= 52 else "\n⚠️ المدة خارج النطاق المطلوب"
+    lo, hi = (PAGE_DUR_RANGE[0] - 1, PAGE_DUR_RANGE[1] + 1) if job.get("kind") == "page" else (40, 52)
+    warn = "" if lo <= dur <= hi else "\n⚠️ المدة خارج النطاق المطلوب"
     srcs = "، ".join(job.get("sources", [])[:4])
     return (f"🎬 {job['title']}\n\n{job.get('caption', '')}\n\n{job.get('hashtags', '')}\n\n"
             f"⏰ وقت النشر المقترح: {job.get('publish_time', '')}\n⏱ المدة: {dur:.1f} ث{warn}\n"

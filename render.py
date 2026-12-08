@@ -161,13 +161,15 @@ def has_narration(job):
 async def make_voice(job, mp3):
     """يرجع (المدة الكلية، السرعة، قائمة مدد المشاهد أو None). عند وجود narration لكل مشهد
     يُنطق كل مشهد وحده فيتطابق الصوت مع الصورة تماماً."""
+    target = float(job.get("target_sec") or TARGET)
+    lo, hi = job.get("dur_range") or (MIN_OK, MAX_OK)
     voice = job.get("voice") or "ar-AE-HamdanNeural"  # صوت رجالي
     rate = -5
     if not has_narration(job):  # الطريقة القديمة: نص واحد
         await synth(job["script"], voice, rate, mp3)
         d = duration(mp3)
-        if d < MIN_OK or d > MAX_OK:
-            new = (1 + rate / 100) * d / TARGET - 1
+        if d < lo or d > hi:
+            new = (1 + rate / 100) * d / target - 1
             rate = max(-30, min(30, round(new * 100)))
             await synth(job["script"], voice, rate, mp3)
             d = duration(mp3)
@@ -187,9 +189,9 @@ async def make_voice(job, mp3):
             parts.append(wav)
         total = sum(durs)
         print(f"voice attempt {attempt + 1}: rate={rate} total={total:.1f}s")
-        if abs(total - TARGET) <= 2.0 or attempt == 2:
+        if abs(total - target) <= 1.5 or attempt == 2:
             break
-        new = (1 + rate / 100) * (total - GAP * n) / (TARGET - GAP * n) - 1
+        new = (1 + rate / 100) * (total - GAP * n) / (target - GAP * n) - 1
         new_rate = max(-30, min(30, round(new * 100)))
         if new_rate == rate:
             break
@@ -234,7 +236,8 @@ async def main(job_file):
     mp3 = OUT / ("voice.wav" if has_narration(job) else "voice.mp3")
     total, rate, durs = await make_voice(job, mp3)
     build_video(job, mp3, total, durs)
-    res = {"duration": round(total, 1), "in_range": MIN_OK <= total <= MAX_OK, "rate": rate}
+    lo, hi = job.get("dur_range") or (MIN_OK, MAX_OK)
+    res = {"duration": round(total, 1), "in_range": lo <= total <= hi, "rate": rate}
     (OUT / "result.json").write_text(json.dumps(res))
     print(res)
 
