@@ -2,12 +2,12 @@ name: studio
 
 on:
   schedule:
-    - cron: "0 3 * * *"   # 05:00 بتوقيت ليبيا: فيديو الكلى (واحد)
+    - cron: "0 3 * * *"   # 05:00 بتوقيت ليبيا: فيديوان للكلى
     - cron: "0 10 * * *"  # 12:00 بتوقيت ليبيا: 3 فيديوهات الصفحة
   workflow_dispatch:
     inputs:
       mode:
-        description: "daily = فيديو الكلى، page = 3 فيديوهات الصفحة، check = فحص المصادر الموثوقة فقط"
+        description: "daily = فيديوان للكلى، page = 3 فيديوهات الصفحة، check = فحص المصادر الموثوقة فقط"
         required: false
         default: "daily"
   repository_dispatch:

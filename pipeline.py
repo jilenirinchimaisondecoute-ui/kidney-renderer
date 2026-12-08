@@ -17,7 +17,8 @@ MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemi
 TIMES = ["08:00", "12:00", "18:00"]  # توقيت ليبيا
 PAGE_TARGET_SEC = 32.5          # مدة فيديو الصفحة المستهدفة (تشمل الخاتمة)
 PAGE_DUR_RANGE = (30.0, 35.0)   # المدى المطلوب لفيديوهات الصفحة
-KIDNEY_PER_DAY = 1  # فيديو واحد يومياً للكلى (فيديوهات الصفحة في page.py)
+KIDNEY_PER_DAY = 2  # فيديوان يومياً للكلى (فيديوهات الصفحة في page.py)
+KIDNEY_TIMES = ["08:00", "18:00"]  # وقت النشر المقترح لفيديوهي الكلى (توقيت ليبيا)
 CATEGORIES = [
     ("explain_aki", "شرح الفشل الكلوي الحاد: أسبابه وعلاماته ومتى يُراجَع الطبيب"),
     ("explain_ckd", "شرح مرض الكلى المزمن: ما هو وكيف يتطور ولماذا المتابعة مهمة"),
@@ -43,6 +44,10 @@ DISCLAIMER = {
     "narration": "هذه معلومات عامة وليست بديلاً عن استشارة الطبيب.",
     "concept": "doctor_patient",
 }
+# سؤال التعليق الختامي: لا يجوز أن يطلب بيانات طبية شخصية أو كميات
+BAD_COMMENT_ASK = r"تحاليل|تحليلك|نتيجة|مستوى|جرعت|أدويتك|دوائك|حالتك|عمرك|كم\s+(مرة|كوب|لتر|تشرب|تأكل)"
+COMMENT_VERBS = ("اكتب", "علّق", "علق", "شاركنا", "أخبرنا", "اخبرنا")
+PINNED_NOTE = "(معلومات عامة ولا نجيب عن الحالات الفردية، راجع طبيبك)"
 BAD_PATTERNS = [
     r"[0-9٠-٩]+\s*(mg|ml|g|kg|ملغ|ملغم|ميلغرام|مل|ملل|غرام|جرام|كغ|لتر|كوب|أكواب|كأس|كؤوس)",
     r"جرعة|جرعات|ميلغرام|ملغ",
@@ -273,7 +278,7 @@ def as_text(v):
 
 def normalize_idea(idea):
     """يحوّل الحقول إلى نصوص (قد يرجع النموذج قوائم) ويصحح الوسوم."""
-    for k in ("category", "topic", "title", "caption", "hashtags"):
+    for k in ("category", "topic", "title", "caption", "hashtags", "pinned"):
         idea[k] = as_text(idea.get(k)).strip()
     tags = [t if t.startswith("#") else "#" + t for t in idea["hashtags"].replace(",", " ").split()]
     idea["hashtags"] = " ".join(tags)
@@ -286,7 +291,7 @@ def normalize_idea(idea):
     idea["scenes"] = fixed
 
 
-def validate(idea, allowed, recent_titles):
+def validate(idea, allowed, recent_titles, full=False):
     normalize_idea(idea)
     probs = []
     scenes = idea.get("scenes") or []
@@ -304,6 +309,18 @@ def validate(idea, allowed, recent_titles):
             s["concept"] = ""  # مفهوم غير معتمد -> بطاقة نصية آمنة
     if not (60 <= total <= 85):
         probs.append(f"عدد كلمات السرد {total} (المطلوب 60 إلى 85)")
+    if scenes:  # آخر مشهد: سؤال تفاعلي قصير يُجاب عنه بكلمة واحدة في التعليقات
+        last = scenes[-1].get("narration") or ""
+        if "؟" not in last or not any(v in last for v in COMMENT_VERBS):
+            probs.append("آخر مشهد يجب أن يكون سؤالاً تفاعلياً قصيراً يطلب كتابة الجواب (نعم/لا أو رقم) في التعليقات")
+        if re.search(BAD_COMMENT_ASK, last):
+            probs.append("سؤال التعليق يطلب بيانات طبية شخصية أو كميات (ممنوع)")
+    if full:
+        if "؟" not in (idea.get("caption") or ""):
+            probs.append("الوصف يجب أن يحتوي سؤالاً موجّهاً للمتابع")
+        pin = (idea.get("pinned") or "").strip()
+        if "؟" not in pin or len(pin) > 140 or re.search(BAD_COMMENT_ASK, pin):
+            probs.append("التعليق المثبّت مفقود أو ليس سؤالاً آمناً قصيراً (أقل من 140 حرفاً)")
     full = " ".join((s.get("narration") or "") + " " + (s.get("text") or "") for s in scenes) + " " + (idea.get("title") or "")
     for p in BAD_PATTERNS:
         if re.search(p, full, flags=re.I):
@@ -368,14 +385,16 @@ def generate_ideas(n, today, history):
 اكتب {n} فيديوهات، واحد لكل فئة بالترتيب: {", ".join(c[0] for c in cats)}، واكتب في الحقل category مفتاح الفئة نفسه.
 
 قواعد صارمة:
-- كل فيديو من 5 إلى 7 مشاهد، ومجموع كلمات حقول narration لكل فيديو بين 65 و80 كلمة.
+- كل فيديو من 5 إلى 7 مشاهد، ومجموع كلمات حقول narration لكل فيديو بين 65 و80 كلمة (شاملاً مشهد السؤال الأخير).
+- آخر مشهد من المحتوى سؤال تفاعلي قصير جداً (8 إلى 12 كلمة) يُجاب عنه بكلمة واحدة في التعليقات ويتعلق بموضوع الفيديو، ويتضمن فعل «اكتب» وعلامة «؟»، مثل: «هل كنت تعرف هذه المعلومة؟ اكتب نعم أو لا.» أو «أي هذه العادات أصعب عليك؟ اكتب 1 أو 2.». ممنوع أن يطلب السؤال نتائج تحاليل أو أدوية أو جرعات أو كميات أو حالة المشاهد الصحية.
+- عندما تناسب الفئة (bad_habit وgood_habit وpatient_advice) ويؤيدها نص المصدر بوضوح، يمكنك افتتاح الفيديو بصيغة «أسطورة أم حقيقة؟» ثم تكشف الجواب من المصدر فقط، ولا تخترع أسطورة لا يتناولها المصدر.
 - narration: الجملة التي ينطقها المعلق بالضبط في هذا المشهد (جمل قصيرة، تُنطق في 6 إلى 12 ثانية). يبدأ الفيديو بجملة جذب تثير الانتباه.
 - text: عبارة قصيرة تظهر على الشاشة (لا تزيد عن 7 كلمات) تلخص المشهد.
 - concept: مفتاح صورة من القائمة أدناه، ويجب أن تصوّر الصورة المعنى المنطوق في المشهد حرفياً. إن لم تتوفر صورة مطابقة تماماً فاكتب "" (فارغ). لا تختر صورة تقريبية أبداً.
 - ممنوع ذكر جرعات أدوية أو كميات رقمية (ملغ، مل، غرام، أكواب...). ممنوع وعود العلاج أو الشفاء. أي نصيحة غذائية تُختم بأن الكمية والنوع يحددهما الطبيب أو أخصائي التغذية.
 - لا تنصح بالأعشاب أو المكملات. إن ذُكرت فللتحذير منها دون إشراف الطبيب.
 - لا تكتب جملة «هذه معلومات عامة...» ولا جملة المشاركة، فهما تُضافان تلقائياً.
-- title: عنوان جذاب لا يتجاوز 70 حرفاً. caption: وصف للمنشور في جملتين (نص واحد). hashtags: 5 وسوم تبدأ بـ # مفصولة بمسافات (نص واحد وليس قائمة).
+- title: عنوان جذاب لا يتجاوز 70 حرفاً. caption: وصف للمنشور في جملتين (نص واحد) تبدأ بسؤال قصير موجّه للمتابع وفيه علامة «؟». pinned: سؤال نقاش عام قصير (أقل من 140 حرفاً) يُثبَّت أول تعليق، وفيه علامة «؟»، ولا يطلب أي بيانات طبية شخصية. hashtags: 5 وسوم تبدأ بـ # مفصولة بمسافات (نص واحد وليس قائمة).
 - topic: اسم الموضوع في 3 إلى 6 كلمات (لمنع التكرار لاحقاً).
 - يجب أن تختلف العناوين عن هذه السابقة:
 {avoid}
@@ -384,7 +403,7 @@ def generate_ideas(n, today, history):
 {concepts_help(allowed_concepts())}
 
 أخرج JSON فقط بهذا الشكل:
-{{"ideas":[{{"category":"","topic":"","title":"","caption":"","hashtags":"","scenes":[{{"text":"","narration":"","concept":""}}]}}]}}"""
+{{"ideas":[{{"category":"","topic":"","title":"","caption":"","pinned":"","hashtags":"","scenes":[{{"text":"","narration":"","concept":""}}]}}]}}"""
     allowed = allowed_concepts()
     good, tries, feedback = [], 0, ""
     while len(good) < n and tries < 3:
@@ -397,7 +416,7 @@ def generate_ideas(n, today, history):
             continue
         problems = []
         for idea in ideas:
-            probs = validate(idea, allowed, recent + [g["title"] for g in good])
+            probs = validate(idea, allowed, recent + [g["title"] for g in good], full=True)
             if probs:
                 problems.append(f"«{idea.get('title', '?')}»: " + "؛ ".join(probs))
             elif len(good) < n:
@@ -464,8 +483,8 @@ def run_daily():
         job = {
             "id": f"{today:%Y%m%d}-{i + 1}", "date": str(today), "idx": i + 1, "version": 1,
             "category": idea.get("category", ""), "topic": idea.get("topic", ""), "title": idea["title"].strip(),
-            "caption": idea.get("caption", "").strip(), "hashtags": idea.get("hashtags", "").strip(),
-            "publish_time": TIMES[i % 3], "sources": idea.get("sources", []), "source_url": idea.get("source_url", ""),
+            "caption": idea.get("caption", "").strip(), "pinned": idea.get("pinned", "").strip(), "hashtags": idea.get("hashtags", "").strip(),
+            "publish_time": KIDNEY_TIMES[i % len(KIDNEY_TIMES)], "sources": idea.get("sources", []), "source_url": idea.get("source_url", ""),
             "scenes": finalize_scenes(idea["scenes"]), "status": "pending", "feedback": [],
         }
         history.append({"id": job["id"], "date": job["date"], "title": job["title"], "topic": job["topic"],
@@ -490,6 +509,7 @@ def revise(job, feedback):
 ملاحظات المشرف: {feedback or '(لم يذكر سبباً: حسّن الصياغة واجعل الصور أدق مطابقة للكلام)'}
 
 أعد كتابة المشاهد لإصلاح الملاحظات مع الالتزام بالقواعد: 5 إلى 7 مشاهد، مجموع كلمات narration بين 65 و80،
+آخر مشهد سؤال تفاعلي قصير (8 إلى 12 كلمة) فيه «اكتب» و«؟» يُجاب عنه بكلمة واحدة، ولا يطلب بيانات طبية شخصية،
 text لا يزيد عن 7 كلمات، concept من القائمة فقط ويجب أن تصوّر المعنى المنطوق حرفياً وإلا فاتركه "" ،
 ممنوع الجرعات والكميات الرقمية ووعود الشفاء، ولا تكتب جملة إخلاء المسؤولية ولا جملة المشاركة.
 مفاتيح الصور:
@@ -570,7 +590,9 @@ def run_reply():
                f"⏰ وقت النشر المقترح: {job.get('publish_time', '')} (بتوقيت ليبيا)\n🆔 {jid}\n\n"
                "الوصف في الرسالة التالية، انسخه والصقه عند الجدولة.")
         tg_video(job["file_id"], cap)
-        tg_text(f"{job.get('caption', '')}\n\n{job.get('hashtags', '')}".strip())
+        pinned = (f"\n\n📌 التعليق المثبّت المقترح (ثبّته بعد النشر، واردد على التعليقات خلال أول ساعة):\n"
+                  f"{job['pinned']} {PINNED_NOTE}") if job.get("pinned") else ""
+        tg_text(f"{job.get('caption', '')}\n\n{job.get('hashtags', '')}{pinned}".strip())
         if not is_page:  # فيديوهات الصفحة تُنشر يدوياً على فيسبوك/إنستغرام؛ تيك توك للكلى فقط
             post_to_tiktok(job)
     elif word in ("no", "لا", "رفض", "مرفوض"):
