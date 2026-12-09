@@ -3,6 +3,7 @@
 يعيد استخدام نفس أدوات مشروع الكلى (Gemini، render.py، بوت تيليغرام، نظام ok / No).
 يعمل بالأمر:  python pipeline.py page
 """
+import os
 import json
 import re
 import traceback
@@ -217,6 +218,9 @@ def details_text(job):
 def run_page():
     today = P.libya_today()
     history = P.load_json(PAGE_HISTORY, [])
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and any(h.get("date") == str(today) for h in history):
+        print("فيديوهات الصفحة لليوم صدرت سابقاً (تشغيل يدوي)؛ نتخطى التشغيل المجدول لتجنب التكرار.")
+        return
     ideas = generate_ideas(VIDEOS_PER_DAY, today, history)
     if not ideas:
         P.tg_text("⚠️ تعذّر توليد أفكار الصفحة الصالحة اليوم بعد عدة محاولات. شغّل المهمة يدوياً من GitHub (mode = page).")
