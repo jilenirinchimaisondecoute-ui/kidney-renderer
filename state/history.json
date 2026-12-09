@@ -706,5 +706,23 @@
   "category": "patient_advice",
   "status": "pending",
   "source": "https://www.kidney.org/kidney-topics/pain-medicines-and-kidney-disease"
+ },
+ {
+  "id": "20261209-1",
+  "date": "2026-12-09",
+  "title": "كيف تؤدي حالات الطوارئ الطبية لتوقف كليتيك؟",
+  "topic": "حالات الطوارئ والقصور الكلوي الحاد",
+  "category": "explain_aki",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/acute-kidney-injury-aki"
+ },
+ {
+  "id": "20261209-2",
+  "date": "2026-12-09",
+  "title": "كيف تسبب أمراض المناعة الذاتية تضرر الكلى؟",
+  "topic": "تأثير أمراض المناعة الذاتية على الكلى",
+  "category": "explain_ckd",
+  "status": "pending",
+  "source": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/causes"
  }
 ]
