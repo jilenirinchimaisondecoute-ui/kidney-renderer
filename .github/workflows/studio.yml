@@ -3,7 +3,7 @@ name: studio
 on:
   schedule:
     - cron: "0 3 * * *"   # 05:00 بتوقيت ليبيا: فيديوان للكلى
-    - cron: "0 10 * * *"  # 12:00 بتوقيت ليبيا: 3 فيديوهات الصفحة
+    - cron: "10 9 * * *"  # 11:10 بتوقيت ليبيا: 3 فيديوهات الصفحة (مبكر عمداً: GitHub يؤخّر التشغيل عند رأس الساعة ~50 دقيقة)
   workflow_dispatch:
     inputs:
       mode:
@@ -42,7 +42,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
-          MODE: ${{ github.event_name == 'repository_dispatch' && 'reply' || github.event.schedule == '0 10 * * *' && 'page' || github.event.inputs.mode || 'daily' }}
+          MODE: ${{ github.event_name == 'repository_dispatch' && 'reply' || (github.event.schedule == '10 9 * * *' || github.event.schedule == '0 10 * * *') && 'page' || github.event.inputs.mode || 'daily' }}
           REPLY_TEXT: ${{ github.event.client_payload.text }}
           REPLIED: ${{ github.event.client_payload.replied }}
           REPLY_MSG: ${{ github.event.client_payload.msg_id }}
