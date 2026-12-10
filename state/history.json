@@ -724,5 +724,23 @@
   "category": "explain_ckd",
   "status": "pending",
   "source": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/causes"
+ },
+ {
+  "id": "20261210-1",
+  "date": "2026-12-10",
+  "title": "هل الإفراط في تقليل البروتين يضر كليتيك؟",
+  "topic": "توازن استهلاك البروتين وسوء التغذية",
+  "category": "patient_advice",
+  "status": "pending",
+  "source": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/healthy-eating-adults-chronic-kidney-disease"
+ },
+ {
+  "id": "20261210-2",
+  "date": "2026-12-10",
+  "title": "خيارات البروتين المناسبة لمرضى الغسيل الكلوي",
+  "topic": "مصادر البروتين لمرضى الغسيل الكلوي",
+  "category": "meal_idea",
+  "status": "pending",
+  "source": "https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/eating-right"
  }
 ]
