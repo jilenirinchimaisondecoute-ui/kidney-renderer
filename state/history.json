@@ -742,5 +742,23 @@
   "category": "meal_idea",
   "status": "pending",
   "source": "https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/eating-right"
+ },
+ {
+  "id": "20261211-1",
+  "date": "2026-12-11",
+  "title": "كيف يؤثر الإفراط في مسكنات الألم على تدفق الدم لكليتيك؟",
+  "topic": "تأثير الإفراط في المسكنات على الكلى",
+  "category": "bad_habit",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/five-surprising-ways-you-could-be-damaging-your-kidneys"
+ },
+ {
+  "id": "20261211-2",
+  "date": "2026-12-11",
+  "title": "لماذا يجب التركيز على عاداتك الصحية لحماية كليتيك؟",
+  "topic": "التركيز على العادات الصحية للكلى",
+  "category": "good_habit",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/can-my-gfr-get-better"
  }
 ]
