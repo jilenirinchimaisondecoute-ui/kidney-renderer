@@ -760,5 +760,23 @@
   "category": "good_habit",
   "status": "pending",
   "source": "https://www.kidney.org/kidney-topics/can-my-gfr-get-better"
+ },
+ {
+  "id": "20261212-1",
+  "date": "2026-12-12",
+  "title": "كيف يعالج الأطباء الفشل الكلوي الحاد داخل المستشفى؟",
+  "topic": "خيارات علاج القصور الكلوي بالمستشفى",
+  "category": "explain_aki",
+  "status": "pending",
+  "source": "https://www.nhs.uk/conditions/acute-kidney-injury/"
+ },
+ {
+  "id": "20261212-2",
+  "date": "2026-12-12",
+  "title": "لماذا يصاب مريض الكلى المزمن بفقر الدم؟",
+  "topic": "فقر الدم المصاحب لتدهور الكلى",
+  "category": "explain_ckd",
+  "status": "pending",
+  "source": "https://www.nhs.uk/conditions/kidney-disease/treatment/"
  }
 ]
