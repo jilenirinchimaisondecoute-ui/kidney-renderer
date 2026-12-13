@@ -778,5 +778,23 @@
   "category": "explain_ckd",
   "status": "pending",
   "source": "https://www.nhs.uk/conditions/kidney-disease/treatment/"
+ },
+ {
+  "id": "20261213-1",
+  "date": "2026-12-13",
+  "title": "كيف يؤدي تراجع وظائف الكلى لرفع الضغط؟",
+  "topic": "حلقة ارتفاع الضغط وتلف الكلى",
+  "category": "patient_advice",
+  "status": "pending",
+  "source": "https://www.niddk.nih.gov/health-information/kidney-disease/heart-disease"
+ },
+ {
+  "id": "20261213-2",
+  "date": "2026-12-13",
+  "title": "سر امتصاص البوتاسيوم في وجبات الكلى",
+  "topic": "مقارنة امتصاص البوتاسيوم النباتي والحيواني",
+  "category": "meal_idea",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/nutrition-and-kidney-disease-stages-1-5-not-dialysis"
  }
 ]
