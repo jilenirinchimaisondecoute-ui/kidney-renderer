@@ -796,5 +796,23 @@
   "category": "meal_idea",
   "status": "pending",
   "source": "https://www.kidney.org/kidney-topics/nutrition-and-kidney-disease-stages-1-5-not-dialysis"
+ },
+ {
+  "id": "20261214-1",
+  "date": "2026-12-14",
+  "title": "كيف يكشف الفحص الدوري البسيط أمراض الكلى مبكراً؟",
+  "topic": "الفحص الدوري المبكر لصحة الكلى",
+  "category": "good_habit",
+  "status": "pending",
+  "source": "https://www.who.int/news-room/fact-sheets/detail/kidney-disease"
+ },
+ {
+  "id": "20261214-2",
+  "date": "2026-12-14",
+  "title": "فحوصات دم وبول روتينية لحماية الكلى",
+  "topic": "الفحص البسيط للبول والدم للكشف المبكر",
+  "category": "good_habit",
+  "status": "pending",
+  "source": "https://www.who.int/news-room/fact-sheets/detail/kidney-disease"
  }
 ]
