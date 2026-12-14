@@ -40,5 +40,11 @@
   }
  ],
  "status": "pending",
- "feedback": []
+ "feedback": [],
+ "retries": 1,
+ "file_id": "BAACAgQAAxkDAAIBK2sf-Rg_gXuZeQmAoMQXdYwqT6w4AAK0JQACVxQBUeRPUS9ltb2UPQQ",
+ "msg_ids": [
+  299
+ ],
+ "duration": 32.5
 }
