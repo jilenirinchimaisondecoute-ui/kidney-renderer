@@ -2,13 +2,9 @@ name: studio
 
 on:
   schedule:
-    # GitHub قد يؤخّر التشغيل المجدول ساعة أو يُسقطه تماماً؛ لذلك مواعيد احتياطية، والتكرار ممنوع بحاجز في الكود
-    - cron: "0 3 * * *"   # 05:00 بتوقيت ليبيا: فيديوان للكلى
-    - cron: "35 3 * * *"  # احتياطي للكلى
-    - cron: "20 4 * * *"  # احتياطي للكلى
-    - cron: "10 9 * * *"  # 11:10 بتوقيت ليبيا: 3 فيديوهات الصفحة
-    - cron: "40 9 * * *"  # احتياطي للصفحة
-    - cron: "20 10 * * *" # احتياطي للصفحة
+    # GitHub قد يؤخّر المواعيد ساعات أو يُسقطها: نفحص كل نصف ساعة (05:07 إلى 21:37 بتوقيت ليبيا)
+    # وملف plan.py يقرر إن كان هناك فيديو مستحق لم يُسلَّم بعد
+    - cron: "7,37 3-19 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -16,7 +12,7 @@ on:
         required: false
         default: "daily"
   repository_dispatch:
-    types: [tg_reply]
+    types: [tg_reply, run_due]
 
 permissions:
   contents: write
@@ -24,6 +20,7 @@ permissions:
 concurrency:
   group: studio
   cancel-in-progress: false
+  queue: max   # لا تُلغَ الردود (ok / No) المنتظرة في الطابور
 
 jobs:
   run:
@@ -31,23 +28,41 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # أحدث حالة، لا نسخة لحظة الجدولة (يمنع تكرار الفيديوهات)
+
+      - name: Plan
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          ACTION: ${{ github.event.action }}
+          INPUT_MODE: ${{ github.event.inputs.mode }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then modes="${INPUT_MODE:-daily}"
+          elif [ "$ACTION" = "tg_reply" ]; then modes="reply"
+          else modes="$(python3 plan.py)"; fi
+          echo "modes=$modes" >> "$GITHUB_OUTPUT"
+          echo "المطلوب الآن: ${modes:-لا شيء}"
 
       - uses: actions/setup-python@v5
+        if: steps.plan.outputs.modes != ''
         with:
           python-version: "3.11"
 
       - name: Install tools
+        if: steps.plan.outputs.modes != ''
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-hosny-amiri fontconfig libraqm0 libfribidi0
           pip install -r requirements.txt cryptography
 
       - name: Run pipeline
+        if: steps.plan.outputs.modes != ''
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
-          MODE: ${{ github.event_name == 'repository_dispatch' && 'reply' || contains(fromJSON('["10 9 * * *","40 9 * * *","20 10 * * *","0 10 * * *"]'), github.event.schedule) && 'page' || github.event.inputs.mode || 'daily' }}
+          MODES: ${{ steps.plan.outputs.modes }}
           REPLY_TEXT: ${{ github.event.client_payload.text }}
           REPLIED: ${{ github.event.client_payload.replied }}
           REPLY_MSG: ${{ github.event.client_payload.msg_id }}
@@ -55,14 +70,32 @@ jobs:
           TT_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TT_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TT_PASS: ${{ secrets.TIKTOK_ENC_PASS }}
-        run: python pipeline.py "$MODE"
+        run: |
+          status=0
+          for mode in $MODES; do python pipeline.py "$mode" || status=1; done   # فشل مهمة لا يمنع الأخرى
+          exit $status
 
       - name: Save state
-        if: always()
+        if: always() && steps.plan.outputs.modes != ''
         run: |
           git config user.name "kidney-bot"
           git config user.email "bot@users.noreply.github.com"
           git add state
-          git commit -m "Update state" || echo "nothing to commit"
-          git pull --rebase -q || true
-          git push || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Update state"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q && git push -q && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          exit 1
+
+      - name: Alert on failure
+        if: failure()
+        env:
+          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          curl -sS "https://api.telegram.org/bot$TG_TOKEN/sendMessage" \
+            --data-urlencode "chat_id=$TG_CHAT" \
+            --data-urlencode "text=⚠️ فشل تشغيل الاستوديو. التفاصيل: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > /dev/null
