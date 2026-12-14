@@ -473,6 +473,9 @@ def produce(job):
 def run_daily():
     today = libya_today()
     history = load_json(HISTORY, [])
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and any(h.get("date") == str(today) for h in history):
+        print("فيديوهات الكلى لليوم صدرت سابقاً؛ نتخطى هذا التشغيل المجدول (احتياطي) لتجنب التكرار.")
+        return
     ideas = generate_ideas(KIDNEY_PER_DAY, today, history)
     if not ideas:
         tg_text("⚠️ تعذّر توليد أفكار صالحة اليوم بعد عدة محاولات. سأحاول غداً تلقائياً، أو شغّل المهمة يدوياً من GitHub.")
