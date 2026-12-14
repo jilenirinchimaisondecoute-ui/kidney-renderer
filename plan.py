@@ -23,8 +23,14 @@ def load(path, default):
         return default
 
 
+def undelivered(today):
+    """مهام اليوم التي كُتبت لكن لم يصل فيديوها إلى تيليغرام (فشل صناعة أو إرسال)."""
+    jobs = [load(p, {}) for p in sorted((STATE / "jobs").glob(f"{today:%Y%m%d}-*.json"))]
+    return [j for j in jobs if j and not j.get("msg_ids") and j.get("retries", 0) < MAX_ATTEMPTS]
+
+
 def due(now):
-    modes = []
+    modes = ["retry"] if undelivered(now.date()) else []
     for mode, history, start, per_day in TASKS:
         if now.time() < start:
             continue

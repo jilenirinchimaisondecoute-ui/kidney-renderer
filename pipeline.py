@@ -498,6 +498,19 @@ def run_daily():
             save_json(JOBS / f"{job['id']}.json", job)
 
 
+def run_retry():
+    """يعيد صناعة وإرسال فيديوهات اليوم التي لم تصل (نفس السيناريو، دون توليد جديد)."""
+    import plan
+    for job in plan.undelivered(libya_today()):
+        job["retries"] = job.get("retries", 0) + 1
+        save_json(JOBS / f"{job['id']}.json", job)
+        try:
+            produce(job)
+        except Exception as e:
+            traceback.print_exc()
+            tg_text(f"⚠️ فشلت إعادة إرسال «{job['title']}» (المحاولة {job['retries']} من {plan.MAX_ATTEMPTS}): {str(e)[:300]}")
+
+
 # ----------------------------------------------------------------- الردود
 def revise(job, feedback):
     allowed = allowed_concepts()
@@ -633,6 +646,8 @@ def main():
     try:
         if mode == "check":
             run_check()
+        elif mode == "retry":
+            run_retry()
         elif mode == "reply":
             run_reply()
         elif mode == "page":
