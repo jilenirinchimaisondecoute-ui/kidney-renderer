@@ -1,6 +1,6 @@
 """خط إنتاج فيديوهات الصفحة (فيسبوك/إنستغرام): 3 فيديوهات يومياً، واحد من كل عمود (ماذا لو؟ / تخيل المستحيل / حقائق صادمة).
 
-يعيد استخدام نفس أدوات مشروع الكلى (Gemini، render.py، بوت تيليغرام، نظام ok / No).
+يعيد استخدام نفس أدوات مشروع الكلى (Gemini، render.py، بوت تيليغرام).
 يعمل بالأمر:  python pipeline.py page
 """
 import os
@@ -172,35 +172,6 @@ def generate_ideas(n, today, history):
             feedback = ("\n\nاكتب الآن فقط الفئات الناقصة (" + ", ".join(missing) + ") في JSON بالشكل نفسه. "
                         "أخطاء المحاولة السابقة:\n" + "\n".join(problems))
     return good
-
-
-def revise(job, feedback):
-    allowed = allowed_concepts()
-    cur = [{"text": s["text"], "narration": s["narration"], "concept": s["concept"]} for s in job["scenes"]]
-    prompt = f"""هذا سيناريو فيديو قصير لصفحة عامة بالعربية الفصحى المبسطة رفضه المشرف.
-الفئة: {CAT_NAME.get(job.get('category'), '')}
-العنوان: {job['title']}
-المشاهد الحالية (JSON): {json.dumps(cur, ensure_ascii=False)}
-ملاحظات المشرف: {feedback or '(لم يذكر سبباً: حسّن الصياغة واجعل الصور أدق مطابقة للكلام)'}
-
-أعد كتابة المشاهد لإصلاح الملاحظات مع الالتزام بالقواعد: 4 إلى 5 مشاهد، مجموع كلمات narration بين 46 و54 (فيديو من 30 إلى 35 ثانية)،
-المشهد الأول يتضمن جملة جذب ثم دعوة صريحة بإكمال الفيديو حتى النهاية لأن في آخره مفاجأة (تظهر كلمة «مفاجأة»)، ولا تَعِد بمعلومة خاصة في النهاية،
-text لا يزيد عن 7 كلمات، concept من القائمة فقط ويجب أن تصوّر المعنى المنطوق حرفياً وإلا فاتركه "" ،
-بلا أرقام أو إحصاءات لا يمكن التحقق منها، ولا تكتب دعوة المتابعة ولا الكشف عن المفاجأة (يُضافان تلقائياً).
-مفاتيح الصور:
-{concepts_help(allowed)}
-أخرج JSON فقط: {{"scenes":[{{"text":"","narration":"","concept":""}}]}}"""
-    for _ in range(2):
-        try:
-            text, _ = P.gemini(prompt, json_mode=True, temperature=0.7)
-            idea = {"scenes": P.parse_json(text).get("scenes", []), "title": job["title"]}
-            probs = validate(idea, allowed, [])
-            if not probs:
-                return clean_scenes(idea["scenes"])
-            prompt += "\n\nأخطاء المحاولة السابقة: " + "؛ ".join(probs)
-        except Exception as e:
-            print("page revise failed:", e)
-    return None
 
 
 def details_text(job):

@@ -12,7 +12,7 @@ on:
         required: false
         default: "daily"
   repository_dispatch:
-    types: [tg_reply, run_due]
+    types: [run_due]
 
 permissions:
   contents: write
@@ -20,7 +20,6 @@ permissions:
 concurrency:
   group: studio
   cancel-in-progress: false
-  queue: max   # لا تُلغَ الردود (ok / No) المنتظرة في الطابور
 
 jobs:
   run:
@@ -35,11 +34,9 @@ jobs:
         id: plan
         env:
           EVENT: ${{ github.event_name }}
-          ACTION: ${{ github.event.action }}
           INPUT_MODE: ${{ github.event.inputs.mode }}
         run: |
           if [ "$EVENT" = "workflow_dispatch" ]; then modes="${INPUT_MODE:-daily}"
-          elif [ "$ACTION" = "tg_reply" ]; then modes="reply"
           else modes="$(python3 plan.py)"; fi
           echo "modes=$modes" >> "$GITHUB_OUTPUT"
           echo "المطلوب الآن: ${modes:-لا شيء}"
@@ -54,7 +51,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-hosny-amiri fontconfig libraqm0 libfribidi0
-          pip install -r requirements.txt cryptography
+          pip install -r requirements.txt
 
       - name: Run pipeline
         if: steps.plan.outputs.modes != ''
@@ -63,13 +60,6 @@ jobs:
           TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
           MODES: ${{ steps.plan.outputs.modes }}
-          REPLY_TEXT: ${{ github.event.client_payload.text }}
-          REPLIED: ${{ github.event.client_payload.replied }}
-          REPLY_MSG: ${{ github.event.client_payload.msg_id }}
-          CHAT: ${{ github.event.client_payload.chat_id }}
-          TT_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
-          TT_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
-          TT_PASS: ${{ secrets.TIKTOK_ENC_PASS }}
         run: |
           status=0
           for mode in $MODES; do python pipeline.py "$mode" || status=1; done   # فشل مهمة لا يمنع الأخرى

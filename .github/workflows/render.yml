@@ -60,6 +60,6 @@ jobs:
           TAGS=$(jq -r '.meta.hashtags // ""' job.json)
           TIME=$(jq -r '.meta.publish_time // ""' job.json)
           DUR=$(jq -r '.duration' out/result.json)
-          printf '🎬 %s\n\n%s\n\n%s\n\n⏰ وقت النشر المقترح: %s\n⏱ المدة: %s ث\n\nللموافقة اكتب: ok\nللرفض اكتب: No' "$TITLE" "$CAP" "$TAGS" "$TIME" "$DUR" > caption.txt
+          printf '🎬 %s\n\n%s\n\n%s\n\n⏰ وقت النشر المقترح: %s\n⏱ المدة: %s ث' "$TITLE" "$CAP" "$TAGS" "$TIME" "$DUR" > caption.txt
           CAPTION=$(jq -Rrs '.[0:1000]' caption.txt)
           curl -sS -f -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendVideo" -F chat_id="$TG_CHAT" -F video=@out/video.mp4 -F supports_streaming=true -F caption="$CAPTION"

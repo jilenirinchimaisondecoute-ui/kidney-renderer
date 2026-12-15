@@ -1,4 +1,4 @@
-"""خط الإنتاج اليومي: أفكار (Gemini) -> فيديوهات -> تيليغرام، ومعالجة ردود ok / No."""
+"""خط الإنتاج اليومي: أفكار (Gemini) -> فيديوهات -> تيليغرام، """
 import json, os, re, subprocess, sys, time, traceback, urllib.error, urllib.request
 from html.parser import HTMLParser
 from datetime import datetime, timedelta
@@ -456,9 +456,7 @@ def caption_for(job, dur):
     return (f"🎬 {job['title']}\n\n{job.get('caption', '')}\n\n{job.get('hashtags', '')}\n\n"
             f"⏰ وقت النشر المقترح: {job.get('publish_time', '')}\n⏱ المدة: {dur:.1f} ث{warn}\n"
             + (f"📚 المصادر: {srcs}\n" if srcs else "")
-            + f"🆔 {job['id']} (النسخة {v})\n\n"
-            "للموافقة والنشر: اكتب ok بالرد (Reply) على هذه الرسالة\n"
-            "للرفض: اكتب No ثم سبب الرفض (اختياري) بالرد على هذه الرسالة")
+            + f"🆔 {job['id']} (النسخة {v})")
 
 
 def produce(job):
@@ -468,6 +466,8 @@ def produce(job):
     job.setdefault("msg_ids", []).append(mid)
     job["duration"] = dur
     save_json(JOBS / f"{job['id']}.json", job)
+    if job.get("pinned"):
+        tg_text(f"📌 التعليق المثبّت المقترح لفيديو «{job['title']}»:\n{job['pinned']} {PINNED_NOTE}")
 
 
 def run_daily():
@@ -512,125 +512,6 @@ def run_retry():
 
 
 # ----------------------------------------------------------------- الردود
-def revise(job, feedback):
-    allowed = allowed_concepts()
-    cur = [{"text": s["text"], "narration": s["narration"], "concept": s["concept"]}
-           for s in job["scenes"] if s["narration"] != DISCLAIMER["narration"]]
-    prompt = f"""هذا سيناريو فيديو صحي عن الكلى بالعربية الفصحى المبسطة رفضه المشرف.
-العنوان: {job['title']}
-المشاهد الحالية (JSON): {json.dumps(cur, ensure_ascii=False)}
-ملاحظات المشرف: {feedback or '(لم يذكر سبباً: حسّن الصياغة واجعل الصور أدق مطابقة للكلام)'}
-
-أعد كتابة المشاهد لإصلاح الملاحظات مع الالتزام بالقواعد: 5 إلى 7 مشاهد، مجموع كلمات narration بين 65 و80،
-آخر مشهد سؤال تفاعلي قصير (8 إلى 12 كلمة) فيه «اكتب» و«؟» يُجاب عنه بكلمة واحدة، ولا يطلب بيانات طبية شخصية،
-text لا يزيد عن 7 كلمات، concept من القائمة فقط ويجب أن تصوّر المعنى المنطوق حرفياً وإلا فاتركه "" ،
-ممنوع الجرعات والكميات الرقمية ووعود الشفاء، ولا تكتب جملة إخلاء المسؤولية ولا جملة المشاركة.
-مفاتيح الصور:
-{concepts_help(allowed)}
-أخرج JSON فقط: {{"scenes":[{{"text":"","narration":"","concept":""}}]}}"""
-    for _ in range(2):
-        try:
-            text, _ = gemini(prompt, json_mode=True, temperature=0.6)
-            scenes = parse_json(text).get("scenes", [])
-            idea = {"scenes": scenes, "title": job["title"]}
-            probs = validate(idea, allowed, [])
-            if not probs:
-                return finalize_scenes(idea["scenes"])
-            prompt += "\n\nأخطاء المحاولة السابقة: " + "؛ ".join(probs)
-        except Exception as e:
-            print("revise failed:", e)
-    return None
-
-
-def post_to_tiktok(job):
-    """ينشر الفيديو المعتمد على تيك توك إن كان الربط مفعّلاً؛ لا يوقف شيئاً عند الفشل."""
-    try:
-        import tiktok_post
-        if not tiktok_post.enabled():
-            return
-        info = tg_call("getFile", {"file_id": job["file_id"]})
-        OUT.mkdir(exist_ok=True)
-        dest = OUT / f"{job['id']}-tt.mp4"
-        subprocess.run(["curl", "-sS", "-f", "-o", str(dest),
-                        f"https://api.telegram.org/file/bot{TG_TOKEN}/{info['file_path']}"], check=True)
-        title = f"{job.get('caption', '')}\n{job.get('hashtags', '')}".strip()
-        tg_text("📤 " + tiktok_post.post_video(str(dest), title))
-    except Exception as e:
-        tg_text(f"⚠️ تعذّر النشر على تيك توك: {str(e)[:300]}")
-
-
-def run_reply():
-    text = (os.environ.get("REPLY_TEXT") or "").strip()
-    replied = os.environ.get("REPLIED") or ""
-    chat = str(os.environ.get("CHAT") or "")
-    if TG_CHAT and chat and chat != str(TG_CHAT):
-        print("ignored: chat mismatch")
-        return
-    msg_id = str(os.environ.get("REPLY_MSG") or "").strip()
-    job, jid = None, None
-    for f in sorted(JOBS.glob("*.json")):
-        j = load_json(f, None)
-        if j and msg_id and msg_id in [str(x) for x in j.get("msg_ids", [])]:
-            job, jid = j, j["id"]
-    if not job:
-        m = re.search(r"🆔\s*(\d{8}-P?\d)", replied)
-        if m:
-            jid = m.group(1)
-            job = load_json(JOBS / f"{jid}.json", None)
-    if not jid:
-        tg_text("⚠️ اكتب ردّك بالرد (Reply) على رسالة فيديو أرسلها البوت (الفيديوهات الجديدة فقط) حتى أعرف أي فيديو تقصد.")
-        return
-    if not job:
-        tg_text(f"⚠️ لم أجد بيانات الفيديو {jid}.")
-        return
-    word = text.split()[0].lower().strip(".!،,") if text.split() else ""
-    rest = text[len(text.split()[0]):].strip(" :،-") if text.split() else ""
-    is_page = job.get("kind") == "page"
-    hist_path = (STATE / "page_history.json") if is_page else HISTORY
-    history = load_json(hist_path, [])
-
-    def set_status(status):
-        job["status"] = status
-        for h in history:
-            if h["id"] == jid:
-                h["status"] = status
-        save_json(hist_path, history)
-        save_json(JOBS / f"{jid}.json", job)
-
-    if word in ("ok", "okay", "اوك", "أوك", "موافق", "نعم"):
-        set_status("approved")
-        cap = (f"✅ تم الاعتماد — جاهز للنشر\n"
-               f"⏰ وقت النشر المقترح: {job.get('publish_time', '')} (بتوقيت ليبيا)\n🆔 {jid}\n\n"
-               "الوصف في الرسالة التالية، انسخه والصقه عند الجدولة.")
-        tg_video(job["file_id"], cap)
-        pinned = (f"\n\n📌 التعليق المثبّت المقترح (ثبّته بعد النشر، واردد على التعليقات خلال أول ساعة):\n"
-                  f"{job['pinned']} {PINNED_NOTE}") if job.get("pinned") else ""
-        tg_text(f"{job.get('caption', '')}\n\n{job.get('hashtags', '')}{pinned}".strip())
-        if not is_page:  # فيديوهات الصفحة تُنشر يدوياً على فيسبوك/إنستغرام؛ تيك توك للكلى فقط
-            post_to_tiktok(job)
-    elif word in ("no", "لا", "رفض", "مرفوض"):
-        tg_text("🔄 تم تسجيل الرفض. جارٍ إعادة صناعة الفيديو وإصلاح ما ذكرت، وسيصلك خلال دقائق.")
-        job["feedback"].append(rest)
-        job["version"] = job.get("version", 1) + 1
-        if is_page:
-            import page
-            new_scenes = page.revise(job, rest)
-        else:
-            new_scenes = revise(job, rest)
-        if new_scenes:
-            job["scenes"] = new_scenes
-        else:
-            tg_text("ℹ️ تعذّرت إعادة كتابة النص، فسأغيّر الصور وأعيد الصناعة بالنص نفسه.")
-        job["status"] = "pending"
-        for h in history:
-            if h["id"] == jid:
-                h["status"] = "pending"
-        save_json(hist_path, history)
-        produce(job)
-    else:
-        tg_text("لم أفهم ردّك. اكتب ok للموافقة، أو No ثم السبب للرفض (بالرد على رسالة الفيديو).")
-
-
 def run_check():
     """يفحص أي المصادر الموثوقة يمكن قراءتها ويرسل التقرير إلى تيليغرام."""
     lines, ok = [], 0
@@ -648,8 +529,6 @@ def main():
             run_check()
         elif mode == "retry":
             run_retry()
-        elif mode == "reply":
-            run_reply()
         elif mode == "page":
             import page
             page.run_page()
