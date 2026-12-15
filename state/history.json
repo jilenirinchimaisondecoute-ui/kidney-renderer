@@ -814,5 +814,23 @@
   "category": "good_habit",
   "status": "pending",
   "source": "https://www.who.int/news-room/fact-sheets/detail/kidney-disease"
+ },
+ {
+  "id": "20261215-1",
+  "date": "2026-12-15",
+  "title": "لماذا تغير اسم الفشل الكلوي الحاد إلى القصور الحاد؟",
+  "topic": "مفهوم وتسمية القصور الكلوي الحاد",
+  "category": "explain_aki",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/acute-kidney-injury-aki"
+ },
+ {
+  "id": "20261215-2",
+  "date": "2026-12-15",
+  "title": "كيف تؤثر أمراض الكبد والدم على الفشل الكلوي الحاد؟",
+  "topic": "تأثير أمراض الكبد على القصور الحاد",
+  "category": "explain_aki",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/acute-kidney-injury-aki"
  }
 ]
