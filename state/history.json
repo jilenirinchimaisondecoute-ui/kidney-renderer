@@ -832,5 +832,23 @@
   "category": "explain_aki",
   "status": "pending",
   "source": "https://www.kidney.org/kidney-topics/acute-kidney-injury-aki"
+ },
+ {
+  "id": "20261216-1",
+  "date": "2026-12-16",
+  "title": "فكرة وجبة خضار مشوية لحماية القلب والكلى",
+  "topic": "إعداد وجبة خضار مشوية بالفرن",
+  "category": "meal_idea",
+  "status": "pending",
+  "source": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/healthy-eating-adults-chronic-kidney-disease"
+ },
+ {
+  "id": "20261216-2",
+  "date": "2026-12-16",
+  "title": "أهمية اختيار الفواكه والخضروات لصحة مريض الكلى",
+  "topic": "إدراج الخضروات والفواكه في وجبات مريض الكلى",
+  "category": "meal_idea",
+  "status": "pending",
+  "source": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/healthy-eating-adults-chronic-kidney-disease"
  }
 ]
