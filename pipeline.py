@@ -438,6 +438,7 @@ def render_job(job):
         "title": job["title"], "voice": "ar-AE-HamdanNeural", "script": " ".join(s["narration"] for s in job["scenes"]),
         "scenes": job["scenes"], "meta": {"idx": job["idx"]}, "variant": job.get("version", 1) - 1,
         "outro": job.get("outro"),
+        **{k: job[k] for k in ("palettes", "bar_fill", "bar_text", "no_outro", "target_sec", "dur_range") if k in job},
         **({"target_sec": PAGE_TARGET_SEC, "dur_range": list(PAGE_DUR_RANGE)} if job.get("kind") == "page" else {})})
     for f in ("video.mp4", "result.json"):
         (OUT / f).unlink(missing_ok=True)
@@ -468,6 +469,17 @@ def produce(job):
     save_json(JOBS / f"{job['id']}.json", job)
     if job.get("pinned"):
         tg_text(f"📌 التعليق المثبّت المقترح لفيديو «{job['title']}»:\n{job['pinned']} {PINNED_NOTE}")
+
+
+def run_custom():
+    """فيديو خاص لمرة واحدة من custom_job.json (يُرسل إلى تيليغرام دون المساس بسجل اليوم)."""
+    job = load_json("custom_job.json", None)
+    if not job:
+        raise RuntimeError("custom_job.json غير موجود")
+    job.setdefault("idx", 1)
+    job.setdefault("version", 1)
+    path, dur = render_job(job)
+    tg_video(str(path), f"🎁 {job['title']}\n⏱ {dur:.1f} ث")
 
 
 def run_daily():
@@ -527,6 +539,8 @@ def main():
     try:
         if mode == "check":
             run_check()
+        elif mode == "custom":
+            run_custom()
         elif mode == "retry":
             run_retry()
         elif mode == "page":

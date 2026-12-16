@@ -10,6 +10,8 @@ TARGET = 47.0          # مدة الصوت المستهدفة بالثواني (
 MIN_OK, MAX_OK = 40.0, 50.0
 PALETTES = [((8, 60, 90), (20, 130, 160)), ((20, 70, 80), (60, 160, 150)), ((15, 45, 95), (70, 120, 190))]
 
+THEME = {}  # ألوان مخصصة اختيارية من الـ job: palettes / bar_fill / bar_text
+
 HAS_RAQM = features.check("raqm")
 if not HAS_RAQM:  # بديل عند غياب raqm
     import arabic_reshaper
@@ -74,7 +76,8 @@ def make_background(idx, photo_path, path):
         dark = Image.new("RGB", (bw, bh), (5, 25, 45))
         img = Image.blend(img, dark, 0.45)
     else:
-        c1, c2 = PALETTES[idx % len(PALETTES)]
+        pal = THEME.get('palettes') or PALETTES
+        c1, c2 = [tuple(c) for c in pal[idx % len(pal)]]
         img = Image.new("RGB", (bw, bh), c1)
         d = ImageDraw.Draw(img)
         for y in range(bh):
@@ -90,9 +93,9 @@ def make_text_layer(text, title, path):
     tf = font(52)
     tl = wrap(d, title, tf, W - 200)
     th = len(tl) * 76 + 40
-    d.rounded_rectangle((60, 90, W - 60, 90 + th), 36, fill=(0, 40, 70, 190))
+    d.rounded_rectangle((60, 90, W - 60, 90 + th), 36, fill=tuple(THEME.get('bar_fill') or (0, 40, 70, 190)))
     for k, line in enumerate(tl):
-        d.text((W / 2, 90 + 20 + 38 + k * 76), shape(line), font=tf, fill=(210, 240, 245, 255), anchor="mm", **kw())
+        d.text((W / 2, 90 + 20 + 38 + k * 76), shape(line), font=tf, fill=tuple(THEME.get('bar_text') or (210, 240, 245, 255)), anchor="mm", **kw())
     # نص المشهد في الوسط السفلي داخل لوح شبه شفاف
     bf = font(78)
     lines = wrap(d, text, bf, W - 220)
@@ -231,6 +234,7 @@ def build_video(job, mp3, total, durs=None):
 async def main(job_file):
     job = json.load(open(job_file, encoding="utf-8"))
     OUT.mkdir(exist_ok=True)
+    THEME.update({k: job[k] for k in ('palettes', 'bar_fill', 'bar_text') if job.get(k)})
     if has_narration(job) and not job.get("no_outro"):
         job["scenes"] = list(job["scenes"]) + [job.get("outro") or OUTRO]
     mp3 = OUT / ("voice.wav" if has_narration(job) else "voice.mp3")
