@@ -850,5 +850,23 @@
   "category": "meal_idea",
   "status": "pending",
   "source": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/healthy-eating-adults-chronic-kidney-disease"
+ },
+ {
+  "id": "20261217-1",
+  "date": "2026-12-17",
+  "title": "دور النشاط البدني المنتظم في دعم صحة كليتيك",
+  "topic": "ممارسة النشاط البدني لمرض الكلى",
+  "category": "good_habit",
+  "status": "pending",
+  "source": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/what-is-chronic-kidney-disease"
+ },
+ {
+  "id": "20261217-2",
+  "date": "2026-12-17",
+  "title": "تراكم مسكنات الألم داخل الجسم عند ضعف الكلى",
+  "topic": "تراكم مسكنات الألم بضعف الكلى",
+  "category": "bad_habit",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/pain-medicines-and-kidney-disease"
  }
 ]
