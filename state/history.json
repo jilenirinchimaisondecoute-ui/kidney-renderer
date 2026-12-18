@@ -868,5 +868,23 @@
   "category": "bad_habit",
   "status": "pending",
   "source": "https://www.kidney.org/kidney-topics/pain-medicines-and-kidney-disease"
+ },
+ {
+  "id": "20261218-1",
+  "date": "2026-12-18",
+  "title": "كيف يشخص الأطباء القصور الكلوي الحاد بالدم؟",
+  "topic": "فحص الكرياتينين لكشف القصور الحاد",
+  "category": "explain_aki",
+  "status": "pending",
+  "source": "https://www.nhs.uk/conditions/acute-kidney-injury/"
+ },
+ {
+  "id": "20261218-2",
+  "date": "2026-12-18",
+  "title": "ما هي أهم وظائف الكلى ومتى يصبح المرض مزمناً؟",
+  "topic": "مهام الكلى الأساسية وتعريف المرض المزمن",
+  "category": "explain_ckd",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/chronic-kidney-disease-ckd"
  }
 ]
