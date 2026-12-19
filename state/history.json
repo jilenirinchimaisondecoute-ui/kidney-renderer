@@ -886,5 +886,23 @@
   "category": "explain_ckd",
   "status": "pending",
   "source": "https://www.kidney.org/kidney-topics/chronic-kidney-disease-ckd"
+ },
+ {
+  "id": "20261219-1",
+  "date": "2026-12-19",
+  "title": "هل تفيد المكملات الغذائية مريض الفشل الكلوي؟",
+  "topic": "تناول المكملات لمرضى الفشل الكلوي",
+  "category": "patient_advice",
+  "status": "pending",
+  "source": "https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/eating-right"
+ },
+ {
+  "id": "20261219-2",
+  "date": "2026-12-19",
+  "title": "طرق صحية لتتبيل وجبات مريض الكلى",
+  "topic": "تتبيل وجبات الكلى وتجنب بدائل الملح",
+  "category": "meal_idea",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/nutrition-and-kidney-disease-stages-1-5-not-dialysis"
  }
 ]
