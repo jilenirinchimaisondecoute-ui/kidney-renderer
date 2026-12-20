@@ -904,5 +904,23 @@
   "category": "meal_idea",
   "status": "pending",
   "source": "https://www.kidney.org/kidney-topics/nutrition-and-kidney-disease-stages-1-5-not-dialysis"
+ },
+ {
+  "id": "20261220-1",
+  "date": "2026-12-20",
+  "title": "هل تعلم أن بعض السرطانات تضر الكلى؟",
+  "topic": "تجاهل ارتباط السرطان بأمراض الكلى",
+  "category": "bad_habit",
+  "status": "pending",
+  "source": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/causes"
+ },
+ {
+  "id": "20261220-2",
+  "date": "2026-12-20",
+  "title": "عادة يومية تحمي كليتيك من التلف",
+  "topic": "التوقف عن التدخين لحماية الكلى",
+  "category": "good_habit",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/five-surprising-ways-you-could-be-damaging-your-kidneys"
  }
 ]
