@@ -922,5 +922,23 @@
   "category": "good_habit",
   "status": "pending",
   "source": "https://www.kidney.org/kidney-topics/five-surprising-ways-you-could-be-damaging-your-kidneys"
+ },
+ {
+  "id": "20261221-1",
+  "date": "2026-12-21",
+  "title": "علامات جسدية تنذر بحدوث قصور كلوي حاد",
+  "topic": "علامات القصور الكلوي الحاد الجسدية",
+  "category": "explain_aki",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/acute-kidney-injury-aki"
+ },
+ {
+  "id": "20261221-2",
+  "date": "2026-12-21",
+  "title": "تذبذب معدل ترشيح الكلى وماذا يكشف النمط؟",
+  "topic": "تذبذب معدل ترشيح الكلى والنمط العام",
+  "category": "explain_ckd",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/can-my-gfr-get-better"
  }
 ]
