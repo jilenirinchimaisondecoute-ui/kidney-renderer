@@ -1,0 +1,61 @@
+{
+ "id": "20261222-2",
+ "date": "2026-12-22",
+ "idx": 2,
+ "version": 1,
+ "category": "meal_idea",
+ "topic": "تحضير طبق بالتشويح بزيت الزيتون",
+ "title": "فكرة وجبة مشوحة خفيفة لصحة كليتيك",
+ "caption": "كيف تحضر وجبة سريعة وصحية تدعم صحة قلبك وكليتيك؟ جرب أسلوب التشويح مع بدائل الدهون الصحية واستشر أخصائيك دائماً لتحديد الخيارات الملائمة.",
+ "pinned": "ما هي طريقتك المفضلة في تحضير وجباتك اليومية؟",
+ "hashtags": "#تغذية_الكلى #وجبات_صحية #صحة_الكلى #طبخ_صحي #نمط_حياة_صحي",
+ "publish_time": "18:00",
+ "sources": [
+  "NIDDK (المعاهد الوطنية الأمريكية للصحة)"
+ ],
+ "source_url": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/healthy-eating-adults-chronic-kidney-disease",
+ "scenes": [
+  {
+   "text": "فكرة وجبة خفيفة ومناسبة لكليتيك",
+   "narration": "هل تبحث عن فكرة وجبة خفيفة وصحية تدعم كليتيك وقلبك معاً؟",
+   "concept": "healthy_meal"
+  },
+  {
+   "text": "تقنية التشويح السريع بديل القلي",
+   "narration": "يمكنك تجربة أسلوب التشويح السريع لمكوناتك بدلاً من القلي العميق بالزيوت.",
+   "concept": "cooking_home"
+  },
+  {
+   "text": "استخدام كمية بسيطة من زيت الزيتون",
+   "narration": "استخدم رذاذ الطبخ أو كمية قليلة جداً من زيت الزيتون الصحي بديلاً للزبدة.",
+   "concept": "cooking_home"
+  },
+  {
+   "text": "إضافة الخضار المتنوعة للطبق",
+   "narration": "أضف خضرواتك المفضلة والمجهزة منزلياً للحصول على طبق مغذٍ ولذيذ.",
+   "concept": "vegetables"
+  },
+  {
+   "text": "استشر أخصائي التغذية لتحديد الكمية",
+   "narration": "تذكر أن نوع الخضار والكمية المناسبة لك يحددهما دائماً الطبيب أو أخصائي التغذية.",
+   "concept": "doctor_patient"
+  },
+  {
+   "text": "شاركنا اختيارك في التعليقات",
+   "narration": "هل تفضل استخدام زيت الزيتون في طعامك؟ اكتب نعم أو لا.",
+   "concept": "cooking_home"
+  },
+  {
+   "text": "معلومات عامة وليست بديلاً عن استشارة الطبيب",
+   "narration": "هذه معلومات عامة وليست بديلاً عن استشارة الطبيب.",
+   "concept": "doctor_patient"
+  }
+ ],
+ "status": "pending",
+ "feedback": [],
+ "file_id": "BAACAgQAAxkDAAIBXWsqSzqWsjzyZupBQiWrQoZUoQmEAALZJgAC7WtRUdxTQ2K2yR_qPQQ",
+ "msg_ids": [
+  349
+ ],
+ "duration": 47.0
+}

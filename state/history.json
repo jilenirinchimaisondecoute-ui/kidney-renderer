@@ -940,5 +940,23 @@
   "category": "explain_ckd",
   "status": "pending",
   "source": "https://www.kidney.org/kidney-topics/can-my-gfr-get-better"
+ },
+ {
+  "id": "20261222-1",
+  "date": "2026-12-22",
+  "title": "كيف تحمي أدوية الستاتين قلب مريض الكلى؟",
+  "topic": "دور أدوية الستاتين لمرضى الكلى",
+  "category": "patient_advice",
+  "status": "pending",
+  "source": "https://www.nhs.uk/conditions/kidney-disease/treatment/"
+ },
+ {
+  "id": "20261222-2",
+  "date": "2026-12-22",
+  "title": "فكرة وجبة مشوحة خفيفة لصحة كليتيك",
+  "topic": "تحضير طبق بالتشويح بزيت الزيتون",
+  "category": "meal_idea",
+  "status": "pending",
+  "source": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/healthy-eating-adults-chronic-kidney-disease"
  }
 ]
