@@ -430,36 +430,13 @@ def generate_ideas(n, today, history):
 
 
 # ----------------------------------------------------------------- الصناعة والإرسال
-DIAC = re.compile("[\u064B-\u0652\u0670]")
-
-
-def diacritize(scenes):
-    """يشكّل نص السرد (للصوت فقط) كي لا تُنطق الكلمات المتشابهة خطأً (المُسَكِّن دواء ≠ المَسْكَن بيت).
-    لا يغيّر نص الشاشة. عند أي اختلاف في الحروف يُترك السرد الأصلي."""
-    src = [s["narration"] for s in scenes]
-    prompt = ("شكّل النصوص العربية التالية تشكيلاً كاملاً وصحيحاً (فتحة وضمة وكسرة وسكون وشدة وتنوين) لاستعمالها في تحويل النص إلى كلام، "
-              "مع الحرص على السياق الطبي: «المسكّن» بمعنى الدواء المخفف للألم تُشكَّل «المُسَكِّن» وليس «المَسْكَن»، وانتبه للأفعال المبنية للمجهول والكلمات المتشابهة. "
-              "لا تغيّر أي حرف ولا تضف كلمات ولا تحذف. أخرج JSON فقط: {\"items\":[\"...\"]} بنفس عدد النصوص ونفس ترتيبها.\n"
-              + json.dumps(src, ensure_ascii=False))
-    try:
-        text, _ = gemini(prompt, json_mode=True, temperature=0.1)
-        items = parse_json(text).get("items", [])
-        if len(items) == len(src) and all(DIAC.sub("", a) == DIAC.sub("", b) for a, b in zip(items, src)):
-            return [dict(s, narration=n) for s, n in zip(scenes, items)]
-        print("diacritize: mismatch -> original narration")
-    except Exception as e:
-        print("diacritize failed:", e)
-    return scenes
-
-
 def render_job(job):
     """يصنع الفيديو ويرجع (مسار الملف، المدة)."""
     OUT.mkdir(exist_ok=True)
     job_file = OUT / "job.json"
-    voiced = diacritize(job["scenes"])
     save_json(job_file, {
-        "title": job["title"], "voice": "ar-AE-HamdanNeural", "script": " ".join(s["narration"] for s in voiced),
-        "scenes": voiced, "meta": {"idx": job["idx"]}, "variant": job.get("version", 1) - 1,
+        "title": job["title"], "voice": "ar-AE-HamdanNeural", "script": " ".join(s["narration"] for s in job["scenes"]),
+        "scenes": job["scenes"], "meta": {"idx": job["idx"]}, "variant": job.get("version", 1) - 1,
         "outro": job.get("outro"),
         **{k: job[k] for k in ("palettes", "bar_fill", "bar_text", "no_outro", "target_sec", "dur_range") if k in job},
         **({"target_sec": PAGE_TARGET_SEC, "dur_range": list(PAGE_DUR_RANGE)} if job.get("kind") == "page" else {})})
