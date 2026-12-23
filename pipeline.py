@@ -430,13 +430,36 @@ def generate_ideas(n, today, history):
 
 
 # ----------------------------------------------------------------- الصناعة والإرسال
+DIAC = re.compile("[\u064B-\u0652\u0670]")
+
+
+def diacritize(scenes):
+    """يشكّل نص السرد (للصوت فقط) كي لا تُنطق الكلمات المتشابهة خطأً (المُسَكِّن دواء ≠ المَسْكَن بيت).
+    لا يغيّر نص الشاشة. عند أي اختلاف في الحروف يُترك السرد الأصلي."""
+    src = [s["narration"] for s in scenes]
+    prompt = ("شكّل النصوص العربية التالية تشكيلاً كاملاً وصحيحاً (فتحة وضمة وكسرة وسكون وشدة وتنوين) لاستعمالها في تحويل النص إلى كلام، "
+              "مع الحرص على السياق الطبي: «المسكّن» بمعنى الدواء المخفف للألم تُشكَّل «المُسَكِّن» وليس «المَسْكَن»، وانتبه للأفعال المبنية للمجهول والكلمات المتشابهة. "
+              "لا تغيّر أي حرف ولا تضف كلمات ولا تحذف. أخرج JSON فقط: {\"items\":[\"...\"]} بنفس عدد النصوص ونفس ترتيبها.\n"
+              + json.dumps(src, ensure_ascii=False))
+    try:
+        text, _ = gemini(prompt, json_mode=True, temperature=0.1)
+        items = parse_json(text).get("items", [])
+        if len(items) == len(src) and all(DIAC.sub("", a) == DIAC.sub("", b) for a, b in zip(items, src)):
+            return [dict(s, narration=n) for s, n in zip(scenes, items)]
+        print("diacritize: mismatch -> original narration")
+    except Exception as e:
+        print("diacritize failed:", e)
+    return scenes
+
+
 def render_job(job):
     """يصنع الفيديو ويرجع (مسار الملف، المدة)."""
     OUT.mkdir(exist_ok=True)
     job_file = OUT / "job.json"
+    voiced = diacritize(job["scenes"])
     save_json(job_file, {
-        "title": job["title"], "voice": "ar-AE-HamdanNeural", "script": " ".join(s["narration"] for s in job["scenes"]),
-        "scenes": job["scenes"], "meta": {"idx": job["idx"]}, "variant": job.get("version", 1) - 1,
+        "title": job["title"], "voice": "ar-AE-HamdanNeural", "script": " ".join(s["narration"] for s in voiced),
+        "scenes": voiced, "meta": {"idx": job["idx"]}, "variant": job.get("version", 1) - 1,
         "outro": job.get("outro"),
         **{k: job[k] for k in ("palettes", "bar_fill", "bar_text", "no_outro", "target_sec", "dur_range") if k in job},
         **({"target_sec": PAGE_TARGET_SEC, "dur_range": list(PAGE_DUR_RANGE)} if job.get("kind") == "page" else {})})
@@ -482,10 +505,11 @@ def run_custom():
     tg_video(str(path), f"🎁 {job['title']}\n⏱ {dur:.1f} ث")
 
 
-def run_daily():
+def run_daily(offset=0):
+    """offset > 0: فيديوهان إضافيان لليوم نفسه بأرقام تلي الموجودة وبفئات/مصادر مختلفة."""
     today = libya_today()
     history = load_json(HISTORY, [])
-    ideas = generate_ideas(KIDNEY_PER_DAY, today, history)
+    ideas = generate_ideas(KIDNEY_PER_DAY, today + timedelta(days=offset), history)
     if not ideas:
         tg_text("⚠️ تعذّر توليد أفكار صالحة اليوم بعد عدة محاولات. سأحاول غداً تلقائياً، أو شغّل المهمة يدوياً من GitHub.")
         raise SystemExit(1)
@@ -493,7 +517,7 @@ def run_daily():
         tg_text(f"ℹ️ تم توليد {len(ideas)} من {KIDNEY_PER_DAY} فقط اليوم (لم يجتز فحص الجودة).")
     for i, idea in enumerate(ideas):
         job = {
-            "id": f"{today:%Y%m%d}-{i + 1}", "date": str(today), "idx": i + 1, "version": 1,
+            "id": f"{today:%Y%m%d}-{offset + i + 1}", "date": str(today), "idx": offset + i + 1, "version": 1,
             "category": idea.get("category", ""), "topic": idea.get("topic", ""), "title": idea["title"].strip(),
             "caption": idea.get("caption", "").strip(), "pinned": idea.get("pinned", "").strip(), "hashtags": idea.get("hashtags", "").strip(),
             "publish_time": KIDNEY_TIMES[i % len(KIDNEY_TIMES)], "sources": idea.get("sources", []), "source_url": idea.get("source_url", ""),
@@ -539,6 +563,8 @@ def main():
     try:
         if mode == "check":
             run_check()
+        elif mode == "extra":
+            run_daily(offset=KIDNEY_PER_DAY)
         elif mode == "custom":
             run_custom()
         elif mode == "retry":
