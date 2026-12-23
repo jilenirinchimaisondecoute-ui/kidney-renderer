@@ -958,5 +958,23 @@
   "category": "meal_idea",
   "status": "pending",
   "source": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/healthy-eating-adults-chronic-kidney-disease"
+ },
+ {
+  "id": "20261223-1",
+  "date": "2026-12-23",
+  "title": "اختيار المسكن المناسب بحسب سبب الألم لحماية الكلى",
+  "topic": "استخدام مسكن واحد لجميع أنواع الآلام",
+  "category": "bad_habit",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/pain-medicines-and-kidney-disease"
+ },
+ {
+  "id": "20261223-2",
+  "date": "2026-12-23",
+  "title": "أهمية مشاركة التاريخ العائلي لحماية الكلى والقلب",
+  "topic": "معرفة التاريخ العائلي لأمراض الكلى والقلب",
+  "category": "good_habit",
+  "status": "pending",
+  "source": "https://www.niddk.nih.gov/health-information/kidney-disease/heart-disease"
  }
 ]
