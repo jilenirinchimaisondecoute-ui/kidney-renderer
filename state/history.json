@@ -985,5 +985,23 @@
   "category": "patient_advice",
   "status": "pending",
   "source": "https://www.kidney.org/kidney-topics/chronic-kidney-disease-ckd"
+ },
+ {
+  "id": "20261224-1",
+  "date": "2026-12-24",
+  "title": "إرشادات بسيطة لتقليل احتمالية تلف الكلى المفاجئ",
+  "topic": "نصائح خفض خطر التلف الكلوي الحاد",
+  "category": "explain_aki",
+  "status": "pending",
+  "source": "https://www.nhs.uk/conditions/acute-kidney-injury/"
+ },
+ {
+  "id": "20261224-2",
+  "date": "2026-12-24",
+  "title": "كيف يرتبط تلف الكلى المفاجئ بالمرض المزمن؟",
+  "topic": "العلاقة بين التلف الحاد والمرض المزمن",
+  "category": "explain_ckd",
+  "status": "pending",
+  "source": "https://www.who.int/news-room/fact-sheets/detail/kidney-disease"
  }
 ]
