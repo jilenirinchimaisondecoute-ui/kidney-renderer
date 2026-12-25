@@ -1003,5 +1003,23 @@
   "category": "explain_ckd",
   "status": "pending",
   "source": "https://www.who.int/news-room/fact-sheets/detail/kidney-disease"
+ },
+ {
+  "id": "20261225-1",
+  "date": "2026-12-25",
+  "title": "مخاطر احتباس السوائل الزائدة عند الفشل الكلوي",
+  "topic": "مخاطر احتباس الماء بالفشل الكلوي",
+  "category": "patient_advice",
+  "status": "pending",
+  "source": "https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/eating-right"
+ },
+ {
+  "id": "20261225-2",
+  "date": "2026-12-25",
+  "title": "مكونات وجبة تقلل عبء الأحماض على الكلى",
+  "topic": "مكونات وجبة تقلل أحماض الجسم",
+  "category": "meal_idea",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/nutrition-and-kidney-disease-stages-1-5-not-dialysis"
  }
 ]
