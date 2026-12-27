@@ -1039,5 +1039,23 @@
   "category": "good_habit",
   "status": "pending",
   "source": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/what-is-chronic-kidney-disease"
+ },
+ {
+  "id": "20261227-1",
+  "date": "2026-12-27",
+  "title": "ضرورة المتابعة الطبية بعد القصور الكلوي الحاد",
+  "topic": "المتابعة الدورية بعد القصور الحاد",
+  "category": "explain_aki",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/acute-kidney-injury-aki"
+ },
+ {
+  "id": "20261227-2",
+  "date": "2026-12-27",
+  "title": "هل توجد حمية تشفي مرض الكلى المزمن؟",
+  "topic": "حقيقة الحميات الشافية لمرض الكلى",
+  "category": "explain_ckd",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/can-my-gfr-get-better"
  }
 ]
