@@ -1057,5 +1057,23 @@
   "category": "explain_ckd",
   "status": "pending",
   "source": "https://www.kidney.org/kidney-topics/can-my-gfr-get-better"
+ },
+ {
+  "id": "20261228-1",
+  "date": "2026-12-28",
+  "title": "دور الكلى الحيوي في تصفية السموم وتنظيم الضغط",
+  "topic": "دور الكلى في ترشيح السموم والضغط",
+  "category": "patient_advice",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/five-surprising-ways-you-could-be-damaging-your-kidneys"
+ },
+ {
+  "id": "20261228-2",
+  "date": "2026-12-28",
+  "title": "اختيار الدهون الصحية وإزالة الدهون الزائدة للوجبات",
+  "topic": "استبدال الدهون المشبعة بالمكسرات والبذور",
+  "category": "meal_idea",
+  "status": "pending",
+  "source": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/healthy-eating-adults-chronic-kidney-disease"
  }
 ]
