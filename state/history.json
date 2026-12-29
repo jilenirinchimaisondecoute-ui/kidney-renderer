@@ -1075,5 +1075,23 @@
   "category": "meal_idea",
   "status": "pending",
   "source": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/healthy-eating-adults-chronic-kidney-disease"
+ },
+ {
+  "id": "20261229-1",
+  "date": "2026-12-29",
+  "title": "دور أدوية تقليل إجهاد الكلى لحمايتها",
+  "topic": "تناول أدوية تقليل إجهاد الكلى",
+  "category": "good_habit",
+  "status": "pending",
+  "source": "https://www.nhs.uk/conditions/kidney-disease/treatment/"
+ },
+ {
+  "id": "20261229-2",
+  "date": "2026-12-29",
+  "title": "مخاطر تناول المسكنات الأفيونية دون حاجة قصوى",
+  "topic": "تناول المسكنات الأفيونية للآلام العادية",
+  "category": "bad_habit",
+  "status": "pending",
+  "source": "https://www.kidney.org/kidney-topics/pain-medicines-and-kidney-disease"
  }
 ]
