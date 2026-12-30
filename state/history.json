@@ -1093,5 +1093,23 @@
   "category": "bad_habit",
   "status": "pending",
   "source": "https://www.kidney.org/kidney-topics/pain-medicines-and-kidney-disease"
+ },
+ {
+  "id": "20261230-1",
+  "date": "2026-12-30",
+  "title": "فحوصات أولية يعتمدها الطبيب عند الاشتباه بالقصور الكلوي الحاد",
+  "topic": "فحوصات البول والنبض عند تشخيص القصور الحاد",
+  "category": "explain_aki",
+  "status": "pending",
+  "source": "https://www.nhs.uk/conditions/acute-kidney-injury/"
+ },
+ {
+  "id": "20261230-2",
+  "date": "2026-12-30",
+  "title": "أعراض مفاجئة تستدعي الاستشارة الطبية العاجلة",
+  "topic": "الأعراض المفاجئة واستشارة الطبيب العاجلة",
+  "category": "explain_aki",
+  "status": "pending",
+  "source": "https://www.nhs.uk/conditions/acute-kidney-injury/"
  }
 ]
