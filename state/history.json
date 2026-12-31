@@ -1111,5 +1111,23 @@
   "category": "explain_aki",
   "status": "pending",
   "source": "https://www.nhs.uk/conditions/acute-kidney-injury/"
+ },
+ {
+  "id": "20261231-1",
+  "date": "2026-12-31",
+  "title": "أعراض النوبة القلبية الطارئة وكيفية التصرف",
+  "topic": "أعراض النوبة القلبية الطارئة لمرضى الكلى",
+  "category": "patient_advice",
+  "status": "pending",
+  "source": "https://www.niddk.nih.gov/health-information/kidney-disease/heart-disease"
+ },
+ {
+  "id": "20261231-2",
+  "date": "2026-12-31",
+  "title": "مصادر الفسفور الطبيعي والمضاف في الوجبات",
+  "topic": "الفروق بين الفسفور الطبيعي والمضاف بالأغذية",
+  "category": "meal_idea",
+  "status": "pending",
+  "source": "https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/eating-right"
  }
 ]
