@@ -1129,5 +1129,23 @@
   "category": "meal_idea",
   "status": "pending",
   "source": "https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/eating-right"
+ },
+ {
+  "id": "20270101-1",
+  "date": "2027-01-01",
+  "title": "أضرار تجاهل أمراض كبيبات الكلى",
+  "topic": "إهمال متابعة أمراض كبيبات الكلى",
+  "category": "bad_habit",
+  "status": "pending",
+  "source": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/causes"
+ },
+ {
+  "id": "20270101-2",
+  "date": "2027-01-01",
+  "title": "دور التحكم بدهون الدم لصحة الكلى",
+  "topic": "ضبط مستويات دهون الدم للكلى",
+  "category": "good_habit",
+  "status": "pending",
+  "source": "https://www.who.int/news-room/fact-sheets/detail/kidney-disease"
  }
 ]
